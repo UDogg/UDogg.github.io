@@ -21,19 +21,19 @@
         }
 
         :root {
-            --light: #dfe4ea;
-            --accent: #9db4c8;
-            --soft: #8d99a6;
-            --text: #c3ccd4;
-            --mid: #74808c;
-            --deep: #56677a;
-            --strong: #c98a8a;
+            --pink: #e0719a;
+            --teal: #4fb0c6;
+            --gold: #e6b450;
+            --green: #6fbf73;
+            --orange: #e08a4f;
+            --purple: #8b6fc9;
+            --red: #d9576b;
             --dark-bg: #121417;
             --darker-bg: #0e1012;
         }
 
         ::selection {
-            background: var(--light);
+            background: var(--pink);
             color: #fff;
         }
 
@@ -48,7 +48,7 @@
         .custom-cursor {
             width: 20px;
             height: 20px;
-            border: 2px solid var(--accent);
+            border: 2px solid var(--teal);
             border-radius: 50%;
             position: fixed;
             pointer-events: none;
@@ -61,7 +61,7 @@
         .cursor-follower {
             width: 40px;
             height: 40px;
-            background: radial-gradient(circle, var(--light) 0%, transparent 70%);
+            background: radial-gradient(circle, var(--pink) 0%, transparent 70%);
             border-radius: 50%;
             position: fixed;
             pointer-events: none;
@@ -91,9 +91,9 @@
             height: 100%;
             z-index: -1;
             background: 
-                radial-gradient(circle at 20% 50%, rgba(157, 180, 200, 0.15) 0%, transparent 50%),
-                radial-gradient(circle at 80% 80%, rgba(157, 180, 200, 0.15) 0%, transparent 50%),
-                radial-gradient(circle at 40% 20%, rgba(157, 180, 200, 0.1) 0%, transparent 50%);
+                radial-gradient(circle at 20% 50%, rgba(224, 113, 154, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(79, 176, 198, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 40% 20%, rgba(224, 138, 79, 0.1) 0%, transparent 50%);
             animation: bgPulse 10s ease-in-out infinite;
         }
 
@@ -109,8 +109,8 @@
             width: 100%;
             height: 100%;
             background-image: 
-                linear-gradient(rgba(157, 180, 200, 0.03) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(157, 180, 200, 0.03) 1px, transparent 1px);
+                linear-gradient(rgba(79, 176, 198, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(79, 176, 198, 0.03) 1px, transparent 1px);
             background-size: 50px 50px;
             z-index: -1;
             animation: gridMove 20s linear infinite;
@@ -132,7 +132,7 @@
             z-index: 1000;
             background: rgba(18, 20, 23, 0.9);
             backdrop-filter: blur(10px);
-            border-bottom: 1px solid rgba(157, 180, 200, 0.2);
+            border-bottom: 1px solid rgba(79, 176, 198, 0.2);
         }
 
         .nav-content {
@@ -147,7 +147,7 @@
             font-family: 'Syncopate', sans-serif;
             font-size: 1.5rem;
             font-weight: 700;
-            background: linear-gradient(45deg, var(--light), var(--accent), var(--soft), var(--light));
+            background: linear-gradient(45deg, var(--pink), var(--teal), var(--gold), var(--pink));
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
@@ -159,9 +159,9 @@
         .logo::after {
             content: '_';
             animation: blink 1s infinite;
-            color: var(--accent);
+            color: var(--teal);
             -webkit-background-clip: unset;
-            -webkit-text-fill-color: var(--accent);
+            -webkit-text-fill-color: var(--teal);
         }
 
         @keyframes blink {
@@ -173,6 +173,106 @@
             0% { background-position: 0% 50%; }
             50% { background-position: 100% 50%; }
             100% { background-position: 0% 50%; }
+        }
+
+        #open-palette {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 9px 14px;
+            border: 1px solid rgba(79, 176, 198, 0.5);
+            border-radius: 10px;
+            background: rgba(79, 176, 198, 0.1);
+            color: #fff;
+            font: inherit;
+            cursor: inherit;
+            transition: background 0.3s, border-color 0.3s;
+        }
+
+        #open-palette:hover {
+            background: rgba(224, 113, 154, 0.2);
+            border-color: var(--pink);
+        }
+
+        #open-palette kbd {
+            padding: 2px 7px;
+            border-radius: 5px;
+            background: rgba(255, 255, 255, 0.12);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+        }
+
+        #palette {
+            width: min(620px, calc(100vw - 32px));
+            max-height: min(560px, 76vh);
+            margin: 12vh auto auto;
+            padding: 0;
+            border: 2px solid rgba(79, 176, 198, 0.5);
+            border-radius: 18px;
+            background: #171b20;
+            color: #fff;
+            font-family: 'Space Grotesk', sans-serif;
+            cursor: auto;
+            overflow: hidden;
+        }
+
+        #palette[open] {
+            display: flex;
+            flex-direction: column;
+        }
+
+        #palette::backdrop {
+            background: rgba(14, 16, 18, 0.75);
+        }
+
+        #palette input {
+            padding: 20px 24px;
+            border: 0;
+            border-bottom: 1px solid rgba(79, 176, 198, 0.3);
+            background: none;
+            color: #fff;
+            font: inherit;
+            font-size: 1.15rem;
+            outline: none;
+        }
+
+        #palette ul {
+            flex: 1;
+            overflow-y: auto;
+            padding: 8px;
+            list-style: none;
+        }
+
+        #palette li {
+            display: grid;
+            grid-template-columns: 1.8em 1fr auto;
+            gap: 12px;
+            align-items: center;
+            padding: 11px 16px;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        #palette li span {
+            color: var(--teal);
+            text-align: center;
+        }
+
+        #palette li b {
+            font-weight: 500;
+        }
+
+        #palette li small {
+            color: #aab4bd;
+        }
+
+        #palette li[aria-selected="true"] {
+            background: rgba(79, 176, 198, 0.2);
+        }
+
+        .palette-empty:not(:empty) {
+            padding: 0 24px 24px;
+            color: #aab4bd;
         }
 
         .nav-links {
@@ -201,7 +301,7 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: linear-gradient(45deg, var(--light), var(--accent));
+            background: linear-gradient(45deg, var(--pink), var(--teal));
             opacity: 0;
             transition: opacity 0.3s;
             z-index: -1;
@@ -214,17 +314,17 @@
             left: 0;
             width: 100%;
             height: 2px;
-            background: linear-gradient(90deg, var(--light), var(--accent));
-            transform: translateX(-100%);
+            background: linear-gradient(90deg, var(--pink), var(--teal));
+            transform: translateX(-102%);
             transition: transform 0.3s;
         }
 
         .nav-links a:hover::after {
-            transform: translateX(100%);
+            transform: translateX(0);
         }
 
         .nav-links a:hover {
-            border-color: var(--accent);
+            border-color: var(--teal);
             transform: translateY(-3px);
         }
 
@@ -277,8 +377,8 @@
         /* .typing-text {
             font-family: 'JetBrains Mono', monospace;
             font-size: clamp(1rem, 2.5vw, 1.5rem);
-            color: var(--accent);
-            border-right: 3px solid var(--accent);
+            color: var(--teal);
+            border-right: 3px solid var(--teal);
             white-space: nowrap;
             animation: typing 3.5s steps(40, end), blink-caret 0.75s step-end infinite;
             display: inline-block;
@@ -291,14 +391,14 @@
 
         @keyframes blink-caret {
             from, to { border-color: transparent }
-            50% { border-color: var(--accent); }
+            50% { border-color: var(--teal); }
         } */
 
         .typing-text {
             font-family: 'JetBrains Mono', monospace;
             font-size: clamp(1rem, 2.5vw, 1.5rem);
-            color: var(--accent);
-            border-right: 3px solid var(--accent);
+            color: var(--teal);
+            border-right: 3px solid var(--teal);
             white-space: nowrap;
             display: inline-block;
             animation: blink-caret 0.75s step-end infinite;
@@ -307,7 +407,7 @@
 
         @keyframes blink-caret {
             from, to { border-color: transparent }
-            50% { border-color: var(--accent); }
+            50% { border-color: var(--teal); }
         }
 
         .hero-subtitle {
@@ -345,9 +445,9 @@
 
         .btn {
             padding: 18px 45px;
-            border: 2px solid var(--accent);
+            border: 2px solid var(--teal);
             background: transparent;
-            color: var(--accent);
+            color: var(--teal);
             font-family: 'Space Grotesk', sans-serif;
             font-size: 1rem;
             font-weight: 600;
@@ -368,7 +468,7 @@
             left: -100%;
             width: 100%;
             height: 100%;
-            background: linear-gradient(90deg, transparent, var(--accent), transparent);
+            background: linear-gradient(90deg, transparent, var(--teal), transparent);
             transition: left 0.5s;
         }
 
@@ -377,19 +477,19 @@
         }
 
         .btn:hover {
-            background: var(--accent);
+            background: var(--teal);
             color: var(--dark-bg);
             transform: translateY(-5px) scale(1.05);
         }
 
         .btn-primary {
-            background: linear-gradient(45deg, var(--light), var(--accent));
+            background: linear-gradient(45deg, #b84673, #7558b8);
             border: none;
-            color: var(--dark-bg);
+            color: #fff;
         }
 
         .btn-primary:hover {
-            background: linear-gradient(45deg, var(--accent), var(--light));
+            background: linear-gradient(45deg, #7558b8, #b84673);
         }
 
 
@@ -414,7 +514,7 @@
             left: 10%;
             width: 80px;
             height: 80px;
-            border: 3px solid var(--light);
+            border: 3px solid var(--pink);
             animation-delay: 0s;
         }
 
@@ -423,7 +523,7 @@
             right: 10%;
             width: 120px;
             height: 120px;
-            border: 3px solid var(--accent);
+            border: 3px solid var(--teal);
             border-radius: 50%;
             animation-delay: 2s;
         }
@@ -433,7 +533,7 @@
             left: 20%;
             width: 60px;
             height: 60px;
-            background: var(--soft);
+            background: var(--gold);
             clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
             animation-delay: 4s;
         }
@@ -443,7 +543,7 @@
             right: 25%;
             width: 100px;
             height: 100px;
-            border: 3px solid var(--deep);
+            border: 3px solid var(--purple);
             transform: rotate(45deg);
             animation-delay: 6s;
         }
@@ -478,7 +578,7 @@
             left: 0;
             width: 100%;
             height: 5px;
-            background: linear-gradient(90deg, var(--light), var(--accent), var(--soft), var(--light));
+            background: linear-gradient(90deg, var(--pink), var(--teal), var(--gold), var(--pink));
             animation: gradientShift 3s ease infinite;
             background-size: 300% 300%;
         }
@@ -521,17 +621,17 @@
         .about-text p {
             margin-bottom: 25px;
             padding-left: 20px;
-            border-left: 3px solid var(--accent);
+            border-left: 3px solid var(--teal);
             transition: all 0.3s;
         }
 
         .about-text p:hover {
-            border-left-color: var(--light);
+            border-left-color: var(--pink);
             padding-left: 30px;
         }
 
         .highlight {
-            color: var(--accent);
+            color: var(--teal);
             font-weight: 600;
             position: relative;
         }
@@ -543,7 +643,7 @@
             left: 0;
             width: 100%;
             height: 2px;
-            background: var(--light);
+            background: var(--pink);
         }
 
         .emoji-burst {
@@ -568,7 +668,7 @@
         .about-image {
             width: 100%;
             height: 100%;
-            background: linear-gradient(45deg, #1d2228, #38444f);
+            background: linear-gradient(45deg, var(--pink), var(--teal), var(--purple));
             border-radius: 20px;
             overflow: hidden;
             position: relative;
@@ -583,8 +683,9 @@
             transform: translate(-50%, -50%);
             font-family: 'Syncopate', sans-serif;
             font-size: 10rem;
-            color: var(--accent);
+            color: var(--dark-bg);
             font-weight: 700;
+            text-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
         }
 
         .image-overlay {
@@ -609,7 +710,7 @@
             left: -10px;
             right: -10px;
             bottom: -10px;
-            border: 2px solid var(--accent);
+            border: 2px solid var(--teal);
             border-radius: 25px;
             animation: hologramRotate 10s linear infinite;
         }
@@ -633,7 +734,7 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: radial-gradient(circle, rgba(157, 180, 200, 0.1) 0%, transparent 70%);
+            background: radial-gradient(circle, rgba(224, 113, 154, 0.1) 0%, transparent 70%);
             animation: skillBgRotate 30s linear infinite;
             pointer-events: none;
             will-change: transform;
@@ -657,7 +758,7 @@
 
         .skill-category {
             background: rgba(255, 255, 255, 0.03);
-            border: 2px solid rgba(157, 180, 200, 0.3);
+            border: 2px solid rgba(79, 176, 198, 0.3);
             border-radius: 20px;
             padding: 40px;
             transition: all 0.4s;
@@ -673,7 +774,7 @@
             left: -2px;
             right: -2px;
             bottom: -2px;
-            background: linear-gradient(45deg, var(--light), var(--accent), var(--soft), var(--light));
+            background: linear-gradient(45deg, var(--pink), var(--teal), var(--gold), var(--pink));
             z-index: -1;
             border-radius: 20px;
             opacity: 0;
@@ -694,7 +795,7 @@
             font-family: 'Syncopate', sans-serif;
             font-size: 1.4rem;
             margin-bottom: 25px;
-            color: var(--accent);
+            color: var(--teal);
             display: flex;
             align-items: center;
             gap: 10px;
@@ -707,8 +808,8 @@
         }
 
         .skill-tag {
-            background: rgba(157, 180, 200, 0.1);
-            border: 1px solid var(--accent);
+            background: rgba(79, 176, 198, 0.1);
+            border: 1px solid var(--teal);
             padding: 10px 20px;
             border-radius: 25px;
             font-size: 0.95rem;
@@ -726,7 +827,7 @@
             left: -100%;
             width: 100%;
             height: 100%;
-            background: linear-gradient(90deg, transparent, var(--accent), transparent);
+            background: linear-gradient(90deg, transparent, var(--teal), transparent);
             transition: left 0.5s;
             opacity: 0.3;
         }
@@ -736,7 +837,7 @@
         }
 
         .skill-tag:hover {
-            background: var(--accent);
+            background: var(--teal);
             color: var(--dark-bg);
             transform: scale(1.15) rotate(-2deg);
             z-index: 10;
@@ -772,7 +873,7 @@
 
         .project-card {
             background: rgba(255, 255, 255, 0.03);
-            border: 2px solid rgba(157, 180, 200, 0.4);
+            border: 2px solid rgba(224, 113, 154, 0.4);
             border-radius: 25px;
             padding: 50px 40px;
             position: relative;
@@ -788,7 +889,7 @@
             left: -100%;
             width: 100%;
             height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(157, 180, 200, 0.2), transparent);
+            background: linear-gradient(90deg, transparent, rgba(224, 113, 154, 0.2), transparent);
             transition: left 0.7s;
         }
 
@@ -803,7 +904,7 @@
             left: -50%;
             width: 200%;
             height: 200%;
-            background: radial-gradient(circle, rgba(157, 180, 200, 0.1) 0%, transparent 70%);
+            background: radial-gradient(circle, rgba(224, 113, 154, 0.1) 0%, transparent 70%);
             opacity: 0;
             transition: opacity 0.4s;
         }
@@ -814,7 +915,7 @@
 
         .project-card:hover {
             transform: translateY(-15px) scale(1.03);
-            border-color: var(--light);
+            border-color: var(--pink);
         }
 
         .project-header {
@@ -839,7 +940,7 @@
         .project-title {
             font-family: 'Syncopate', sans-serif;
             font-size: 1.6rem;
-            color: var(--light);
+            color: var(--pink);
         }
 
         .project-desc {
@@ -860,18 +961,18 @@
         }
 
         .tech-badge {
-            background: rgba(157, 180, 200, 0.2);
-            color: var(--light);
+            background: rgba(224, 113, 154, 0.2);
+            color: var(--pink);
             padding: 6px 15px;
             border-radius: 20px;
             font-size: 0.85rem;
-            border: 1px solid var(--light);
+            border: 1px solid var(--pink);
             font-family: 'JetBrains Mono', monospace;
             transition: all 0.3s;
         }
 
         .tech-badge:hover {
-            background: var(--light);
+            background: var(--pink);
             color: #fff;
             transform: translateY(-3px);
         }
@@ -887,8 +988,8 @@
         .project-link {
             padding: 10px 25px;
             background: transparent;
-            border: 2px solid var(--accent);
-            color: var(--accent);
+            border: 2px solid var(--teal);
+            color: var(--teal);
             text-decoration: none;
             border-radius: 25px;
             font-size: 0.9rem;
@@ -899,7 +1000,7 @@
         }
 
         .project-link:hover {
-            background: var(--accent);
+            background: var(--teal);
             color: var(--dark-bg);
             transform: translateY(-3px);
         }
@@ -923,7 +1024,7 @@
             transform: translateX(-50%);
             width: 3px;
             height: 100%;
-            background: linear-gradient(180deg, var(--light), var(--accent), var(--soft));
+            background: linear-gradient(180deg, var(--pink), var(--teal), var(--gold));
         }
 
 
@@ -947,7 +1048,7 @@
             position: absolute;
             width: 25px;
             height: 25px;
-            background: var(--accent);
+            background: var(--teal);
             border-radius: 50%;
             top: 0;
             animation: dotPulse 2s ease-in-out infinite;
@@ -968,7 +1069,7 @@
 
         .timeline-content {
             background: rgba(255, 255, 255, 0.05);
-            border: 2px solid rgba(157, 180, 200, 0.4);
+            border: 2px solid rgba(79, 176, 198, 0.4);
             border-radius: 20px;
             padding: 35px;
             transition: all 0.4s;
@@ -983,7 +1084,7 @@
             left: -2px;
             right: -2px;
             bottom: -2px;
-            background: linear-gradient(45deg, var(--light), var(--accent));
+            background: linear-gradient(45deg, var(--pink), var(--teal));
             z-index: -1;
             border-radius: 20px;
             opacity: 0;
@@ -999,7 +1100,7 @@
         }
 
         .timeline-date {
-            color: var(--soft);
+            color: var(--gold);
             font-weight: 700;
             margin-bottom: 12px;
             font-family: 'JetBrains Mono', monospace;
@@ -1007,12 +1108,12 @@
 
         .timeline-title {
             font-size: 1.4rem;
-            color: var(--accent);
+            color: var(--teal);
             margin-bottom: 8px;
         }
 
         .timeline-company {
-            color: var(--light);
+            color: var(--pink);
             margin-bottom: 18px;
             font-weight: 600;
         }
@@ -1037,12 +1138,12 @@
             content: '▹';
             position: absolute;
             left: 0;
-            color: var(--accent);
+            color: var(--teal);
         }
 
         /* Testimonials Section */
         .testimonials {
-            background: linear-gradient(180deg, var(--dark-bg) 0%, var(--darker-bg) 100%);
+            background: linear-gradient(135deg, #241a33 0%, #16263a 50%, #17302a 100%);
             position: relative;
             overflow: auto;
         }
@@ -1073,7 +1174,7 @@
             background: rgba(255, 255, 255, 0.05);
             border-radius: 25px;
             padding: 40px;
-            border: 2px solid rgba(157, 180, 200, 0.3);
+            border: 2px solid rgba(79, 176, 198, 0.3);
             transition: all 0.4s;
             backdrop-filter: blur(10px);
             position: relative;
@@ -1085,14 +1186,14 @@
             top: 20px;
             left: 30px;
             font-size: 6rem;
-            color: var(--accent);
+            color: var(--teal);
             opacity: 0.2;
             font-family: serif;
         }
 
         .testimonial-card:hover {
             transform: translateY(-10px);
-            border-color: var(--accent);
+            border-color: var(--teal);
         }
 
         .testimonial-text {
@@ -1115,12 +1216,12 @@
             width: 60px;
             height: 60px;
             border-radius: 50%;
-            border: 3px solid var(--light);
+            border: 3px solid var(--pink);
             object-fit: cover;
         }
 
         .author-info h4 {
-            color: var(--accent);
+            color: var(--teal);
             margin-bottom: 5px;
             font-size: 1.1rem;
         }
@@ -1132,7 +1233,7 @@
 
         /* Fun Facts Section */
         .fun-facts {
-            background: linear-gradient(180deg, var(--dark-bg) 0%, var(--darker-bg) 100%);
+            background: linear-gradient(135deg, #241a33 0%, #16263a 50%, #17302a 100%);
             position: relative;
             overflow: auto;
         }
@@ -1178,7 +1279,7 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: linear-gradient(45deg, var(--light), var(--accent), var(--soft));
+            background: linear-gradient(45deg, var(--pink), var(--teal), var(--gold));
             opacity: 0;
             transition: opacity 0.4s;
             z-index: -1;
@@ -1189,7 +1290,7 @@
         }
 
         .fact-card:hover {
-            border-color: var(--accent);
+            border-color: var(--teal);
             transform: translateY(-15px) rotateX(10deg);
         }
 
@@ -1227,7 +1328,7 @@
             transform: translate(-50%, -50%);
             width: 800px;
             height: 800px;
-            background: radial-gradient(circle, rgba(157, 180, 200, 0.15) 0%, transparent 70%);
+            background: radial-gradient(circle, rgba(224, 113, 154, 0.15) 0%, transparent 70%);
             animation: contactPulse 5s ease-in-out infinite;
         }
 
@@ -1261,7 +1362,7 @@
         .social-link {
             width: 70px;
             height: 70px;
-            border: 3px solid var(--accent);
+            border: 3px solid var(--teal);
             border-radius: 50%;
             display: flex;
             align-items: center;
@@ -1269,10 +1370,10 @@
             font-size: 2rem;
             transition: all 0.4s;
             text-decoration: none;
-            color: var(--accent);
+            color: var(--teal);
             position: relative;
             overflow: hidden;
-            background: rgba(157, 180, 200, 0.05);
+            background: rgba(79, 176, 198, 0.05);
         }
 
         .social-link::before {
@@ -1282,7 +1383,7 @@
             left: 50%;
             width: 0;
             height: 0;
-            background: var(--accent);
+            background: var(--teal);
             border-radius: 50%;
             transform: translate(-50%, -50%);
             transition: width 0.4s, height 0.4s;
@@ -1302,17 +1403,17 @@
         .email-link {
             display: inline-block;
             font-size: 1.8rem;
-            color: var(--light);
+            color: var(--pink);
             text-decoration: none;
-            border-bottom: 3px solid var(--light);
+            border-bottom: 3px solid var(--pink);
             padding-bottom: 8px;
             transition: all 0.3s;
             font-family: 'JetBrains Mono', monospace;
         }
 
         .email-link:hover {
-            color: var(--accent);
-            border-color: var(--accent);
+            color: var(--teal);
+            border-color: var(--teal);
         }
 
         /* Footer */
@@ -1320,7 +1421,7 @@
             background: var(--dark-bg);
             text-align: center;
             padding: 50px 20px;
-            border-top: 2px solid rgba(157, 180, 200, 0.3);
+            border-top: 2px solid rgba(79, 176, 198, 0.3);
             position: relative;
         }
 
@@ -1330,7 +1431,7 @@
         }
 
         .heart {
-            color: var(--light);
+            color: var(--pink);
             animation: heartbeat 1.5s ease-in-out infinite;
             display: inline-block;
             font-size: 1.3rem;
@@ -1380,6 +1481,10 @@
                 display: none;
             }
 
+            #open-palette kbd {
+                display: none;
+            }
+
             .custom-cursor, .cursor-follower {
                 display: none;
             }
@@ -1419,14 +1524,14 @@
         .loader-text {
             font-family: 'Syncopate', sans-serif;
             font-size: 2.5rem;
-            color: var(--accent);
+            color: var(--teal);
             animation: pulse 1.5s ease-in-out infinite;
         }
 
         .loader-bar {
             width: 200px;
             height: 4px;
-            background: rgba(157, 180, 200, 0.2);
+            background: rgba(79, 176, 198, 0.2);
             border-radius: 2px;
             overflow: hidden;
             position: relative;
@@ -1439,7 +1544,7 @@
             left: 0;
             height: 100%;
             width: 0;
-            background: linear-gradient(90deg, var(--light), var(--accent));
+            background: linear-gradient(90deg, var(--pink), var(--teal));
             animation: loadProgress 2s ease-in-out infinite;
         }
 
@@ -1460,7 +1565,7 @@
             top: 0;
             left: 0;
             height: 4px;
-            background: linear-gradient(90deg, var(--light), var(--accent), var(--soft));
+            background: linear-gradient(90deg, var(--pink), var(--teal), var(--gold));
             z-index: 10001;
             width: 0%;
             transition: width 0.1s;
@@ -1474,7 +1579,7 @@
             width: 400px;
             max-width: 90vw;
             background: rgba(18, 20, 23, 0.95);
-            border: 2px solid var(--accent);
+            border: 2px solid var(--teal);
             border-radius: 15px;
             padding: 20px;
             font-family: 'JetBrains Mono', monospace;
@@ -1503,7 +1608,7 @@
             gap: 8px;
             margin-bottom: 15px;
             padding-bottom: 15px;
-            border-bottom: 1px solid rgba(157, 180, 200, 0.3);
+            border-bottom: 1px solid rgba(79, 176, 198, 0.3);
         }
 
         .terminal-btn {
@@ -1517,7 +1622,7 @@
         .terminal-btn.green { background: #27c93f; }
 
         .terminal-content {
-            color: var(--text);
+            color: var(--green);
             font-size: 0.9rem;
             line-height: 1.6;
         }
@@ -1527,7 +1632,7 @@
         }
 
         .terminal-prompt {
-            color: var(--accent);
+            color: var(--teal);
         }
 
         /* Audio Visualizer Bars */
@@ -1548,7 +1653,7 @@
 
         .bar {
             width: 4px;
-            background: linear-gradient(to top, var(--light), var(--accent));
+            background: linear-gradient(to top, var(--pink), var(--teal));
             border-radius: 2px;
             animation: visualizerBar var(--dur, 1s) ease-in-out infinite alternate;
             transform-origin: bottom;
@@ -1573,8 +1678,8 @@
             justify-content: center;
             gap: 6px;
             padding: 12px 6px;
-            background: rgba(157, 180, 200, 0.05);
-            border: 1px solid rgba(157, 180, 200, 0.2);
+            background: rgba(79, 176, 198, 0.05);
+            border: 1px solid rgba(79, 176, 198, 0.2);
             border-radius: 12px;
             transition: all 0.3s;
             cursor: default;
@@ -1594,13 +1699,13 @@
         }
 
         .icon-item:hover {
-            background: rgba(157, 180, 200, 0.15);
-            border-color: var(--accent);
+            background: rgba(79, 176, 198, 0.15);
+            border-color: var(--teal);
             transform: translateY(-4px) scale(1.08);
         }
 
         .icon-item:hover span {
-            color: var(--accent);
+            color: var(--teal);
         }
     </style>
 </head>
@@ -1640,6 +1745,7 @@
                 <li><a href="#testimonials">Testimonials</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
+            <button type="button" id="open-palette" aria-haspopup="dialog"><i class="fas fa-search" aria-hidden="true"></i> Search <kbd>Ctrl K</kbd></button>
         </div>
     </nav>
 
@@ -1686,19 +1792,10 @@
         <h2 class="section-title">ABOUT ME</h2>
         <div class="about-content">
             <div class="about-text">
-                <p>
-                    I'm a <span class="highlight">full-stack developer</span> and NLP enthusiast who thrives on building elegant, performant systems that bridge logic and creativity.
-                </p>
-                <p>
-                    From <span class="highlight">systems programming</span> to <span class="highlight">modern web apps</span> to <span class="highlight">AI integration</span>, I love exploring how different layers of computing fit together.
-                </p>
-                <p>
-                    I experiment fearlessly, learn obsessively, and share openly — whether that's code, insight, or a fun tech meme. Oh, and yes — I use emojis <span class="highlight">way too much</span> 😄.
-                </p>
-                <p>
-                    <strong>B.Sc. Computer Science</strong> • Penn State University (2021-2025)<br>
-                    <strong>Relevant Coursework:</strong> OS, Compiler Design, Data Structures & Algorithms, Distributed Systems, Concurrency, Virtual Memory, Debugging, Theory of Computation & Profiling
-                </p>
+                <p>I'm a backend developer at Fyntune Solutions in Mumbai, working on the PHP/<span class="highlight">Laravel</span> and <span class="highlight">MySQL</span> services behind a digital insurance broker platform. I have a B.S. in Computer Science from Penn State.</p>
+                <p>After hours I build systems software, then try to break it. <span class="highlight">DistKV</span>, my multi-<span class="highlight">Raft</span> key-value store, has been through 42 fault-injection runs, including killing its leader under load.</p>
+                <p>I like knowing how every layer works, from memory allocators to browser animation. When I learn something I share it as code, a write-up or a tech meme.</p>
+                <p><strong>B.S. Computer Science</strong> • The Pennsylvania State University (Aug 2021 - Aug 2025)<br><strong>Relevant coursework:</strong> Operating Systems, Compiler Design, Data Structures &amp; Algorithms, Distributed Systems, Concurrency, Virtual Memory, Debugging, Theory of Computation, Profiling.<br><strong>Campus roles (Oct 2021 - Jul 2025):</strong> Teaching Assistant, UPPS Auxiliary Officer, IT Support, Intercultural Mentor.</p>
             </div>
             <div class="about-image-wrapper">
                 <div class="hologram-effect"></div>
@@ -1852,12 +1949,73 @@
         <div class="projects-grid">
             <div class="project-card">
                 <div class="project-header">
+                    <div class="project-icon">🗄️</div>
+                    <h3 class="project-title">DistKV</h3>
+                </div>
+                <p class="project-desc">A key-value store that keeps answering when servers die. It runs 24 Raft shards, three copies each, with leader leases, leadership transfer and a group-commit log. In a 42-run fault-injection study, 11 of 12 faults caused zero failed requests, and a crashed leader was replaced in 796 ms.</p>
+                <div class="project-tech">
+                    <span class="tech-badge">Go</span>
+                    <span class="tech-badge">Raft</span>
+                    <span class="tech-badge">Distributed systems</span>
+                </div>
+                <div class="project-links">
+                    <a href="https://github.com/UDogg/DistKV" target="_blank" rel="noopener" class="project-link"><i class="fab fa-github"></i> View Code</a>
+                    <a href="https://threejs-black.vercel.app/projects/distkv/" target="_blank" rel="noopener" class="project-link"><i class="fas fa-book-open"></i> Read the Story</a>
+                </div>
+            </div>
+            <div class="project-card">
+                <div class="project-header">
+                    <div class="project-icon">🛒</div>
+                    <h3 class="project-title">Babel Bazaar</h3>
+                </div>
+                <p class="project-desc">An online shop written in several languages on purpose, to show that one service can fail without taking the rest down. It has a storefront, an admin panel and a Go gateway in front of every core service, and runs entirely on your own machine.</p>
+                <div class="project-tech">
+                    <span class="tech-badge">Go</span>
+                    <span class="tech-badge">Microservices</span>
+                    <span class="tech-badge">Docker Compose</span>
+                </div>
+                <div class="project-links">
+                    <a href="https://github.com/UDogg/ecom" target="_blank" rel="noopener" class="project-link"><i class="fab fa-github"></i> View Code</a>
+                </div>
+            </div>
+            <div class="project-card">
+                <div class="project-header">
+                    <div class="project-icon">🕯️</div>
+                    <h3 class="project-title">SiegeSeal</h3>
+                </div>
+                <p class="project-desc">Signed messaging for people who don't trust the channel, or each other. Altering a letter, forging one or denying you sent it leaves proof. It is a C++17 library, a command line tool and a simulation, plus a classroom web app that speaks the same protocol.</p>
+                <div class="project-tech">
+                    <span class="tech-badge">C++17</span>
+                    <span class="tech-badge">Cryptography</span>
+                    <span class="tech-badge">Web app</span>
+                </div>
+                <div class="project-links">
+                    <a href="https://github.com/UDogg/SiegeSeal" target="_blank" rel="noopener" class="project-link"><i class="fab fa-github"></i> View Code</a>
+                    <a href="https://threejs-black.vercel.app/projects/siegeseal/" target="_blank" rel="noopener" class="project-link"><i class="fas fa-book-open"></i> Read the Story</a>
+                </div>
+            </div>
+            <div class="project-card">
+                <div class="project-header">
+                    <div class="project-icon">🔑</div>
+                    <h3 class="project-title">ForgeKey</h3>
+                </div>
+                <p class="project-desc">A password and cryptography toolkit that never leaves your browser. It rebuilds the same strong password from memory every time, and handles encryption, secret links, signatures, secret sharing and 2FA codes.</p>
+                <div class="project-tech">
+                    <span class="tech-badge">JavaScript</span>
+                    <span class="tech-badge">Cryptography</span>
+                    <span class="tech-badge">Argon2id</span>
+                    <span class="tech-badge">ML-KEM</span>
+                </div>
+                <div class="project-links">
+                    <a href="https://udogg.github.io/password.html" target="_blank" rel="noopener" class="project-link"><i class="fas fa-external-link-alt"></i> Open It</a>
+                </div>
+            </div>
+            <div class="project-card">
+                <div class="project-header">
                     <div class="project-icon">🧵</div>
                     <h3 class="project-title">ThreadFS</h3>
                 </div>
-                <p class="project-desc">
-                    User-Level Threading Library & Scheduler. Built a coroutine runtime with work-stealing and epoll/kqueue integration using C++ green threads with MLFQ scheduler and async I/O.
-                </p>
+                <p class="project-desc">A user-level threading library and scheduler. Its C++ coroutine runtime uses work stealing, an MLFQ scheduler and epoll/kqueue async I/O to reach 3-5x the throughput of pthreads.</p>
                 <div class="project-tech">
                     <span class="tech-badge">C++</span>
                     <span class="tech-badge">Coroutines</span>
@@ -1865,205 +2023,157 @@
                     <span class="tech-badge">MLFQ</span>
                 </div>
             </div>
-
-            <div class="project-card">
-                <div class="project-header">
-                    <div class="project-icon">🗄️</div>
-                    <h3 class="project-title">DistKV</h3>
-                </div>
-                <p class="project-desc">
-                    Distributed Key-Value Store. Raft-based, sharded cache implemented in Go with leader election, replication, and sharding for fault-tolerant distributed storage.
-                </p>
-                <div class="project-tech">
-                    <span class="tech-badge">Go</span>
-                    <span class="tech-badge">Raft</span>
-                    <span class="tech-badge">Distributed Systems</span>
-                    <span class="tech-badge">Sharding</span>
-                </div>
-                <div class="project-links">
-                    <a href="https://github.com/UDogg/DistKV" target="_blank" class="project-link">
-                        <i class="fab fa-github"></i> View Code
-                    </a>
-                </div>
-            </div>
-
-            <div class="project-card">
-                <div class="project-header">
-                    <div class="project-icon">🔍</div>
-                    <h3 class="project-title">MemAnalyzer</h3>
-                </div>
-                <p class="project-desc">
-                    Dynamic Memory Profiler. GCC-based leak & bug detector that detects memory bugs (use-after-free, leaks, fragmentation) in C projects with interactive React/D3 dashboards.
-                </p>
-                <div class="project-tech">
-                    <span class="tech-badge">GCC</span>
-                    <span class="tech-badge">C</span>
-                    <span class="tech-badge">React</span>
-                    <span class="tech-badge">D3.js</span>
-                </div>
-                <div class="project-links">
-                    <a href="https://github.com/UDogg/MemAnalyzer" target="_blank" class="project-link">
-                        <i class="fab fa-github"></i> View Code
-                    </a>
-                </div>
-            </div>
-
-            <div class="project-card">
-                <div class="project-header">
-                    <div class="project-icon">📊</div>
-                    <h3 class="project-title">MonitoringStack</h3>
-                </div>
-                <p class="project-desc">
-                    Observability Platform. End-to-end metrics pipeline with Go agents → TSDB → React/D3 dashboard. Built alerting and dashboards scaled to 200+ nodes.
-                </p>
-                <div class="project-tech">
-                    <span class="tech-badge">Go</span>
-                    <span class="tech-badge">TSDB</span>
-                    <span class="tech-badge">React</span>
-                    <span class="tech-badge">D3.js</span>
-                </div>
-            </div>
-
-            <div class="project-card">
-                <div class="project-header">
-                    <div class="project-icon">🎨</div>
-                    <h3 class="project-title">Ray Tracer</h3>
-                </div>
-                <p class="project-desc">
-                    Hybrid CPU/GPU Renderer. Vulkan compute with CPU fallback implementing BVH, global illumination, and motion blur for high-performance ray tracing.
-                </p>
-                <div class="project-tech">
-                    <span class="tech-badge">Vulkan</span>
-                    <span class="tech-badge">C++</span>
-                    <span class="tech-badge">GPU Computing</span>
-                    <span class="tech-badge">BVH</span>
-                </div>
-            </div>
-
             <div class="project-card">
                 <div class="project-header">
                     <div class="project-icon">🛡️</div>
                     <h3 class="project-title">SecLint</h3>
                 </div>
-                <p class="project-desc">
-                    Static Bug Detector. Clang/LLVM concurrency & security linter that detects race conditions, deadlocks, and overflows in real codebases.
-                </p>
+                <p class="project-desc">A Clang/LLVM linter for concurrency and security bugs. It finds races, deadlocks and overflows with 20% higher precision than existing tools.</p>
                 <div class="project-tech">
                     <span class="tech-badge">LLVM</span>
                     <span class="tech-badge">Clang</span>
-                    <span class="tech-badge">Static Analysis</span>
+                    <span class="tech-badge">Static analysis</span>
                     <span class="tech-badge">Security</span>
                 </div>
             </div>
-
+            <div class="project-card">
+                <div class="project-header">
+                    <div class="project-icon">📊</div>
+                    <h3 class="project-title">MonitoringStack</h3>
+                </div>
+                <p class="project-desc">A complete metrics pipeline, from Go agents through a time-series database to React and D3 dashboards with alerts. Scaled to 200+ nodes with queries under 50 ms.</p>
+                <div class="project-tech">
+                    <span class="tech-badge">Go</span>
+                    <span class="tech-badge">TSDB</span>
+                    <span class="tech-badge">React</span>
+                    <span class="tech-badge">D3</span>
+                </div>
+            </div>
+            <div class="project-card">
+                <div class="project-header">
+                    <div class="project-icon">🔍</div>
+                    <h3 class="project-title">MemAnalyzer</h3>
+                </div>
+                <p class="project-desc">A runtime memory bug detector for C. It hooks every heap call to catch leaks, double frees, overflows and writes after free, then shows them on an interactive React and D3 dashboard.</p>
+                <div class="project-tech">
+                    <span class="tech-badge">GCC</span>
+                    <span class="tech-badge">C</span>
+                    <span class="tech-badge">React</span>
+                    <span class="tech-badge">D3</span>
+                </div>
+                <div class="project-links">
+                    <a href="https://github.com/UDogg/MemAnalyzer" target="_blank" rel="noopener" class="project-link"><i class="fab fa-github"></i> View Code</a>
+                    <a href="https://threejs-black.vercel.app/projects/memanalyzer/" target="_blank" rel="noopener" class="project-link"><i class="fas fa-book-open"></i> Read the Story</a>
+                </div>
+            </div>
+            <div class="project-card">
+                <div class="project-header">
+                    <div class="project-icon">🎨</div>
+                    <h3 class="project-title">RayTracer</h3>
+                </div>
+                <p class="project-desc">A hybrid renderer that runs on Vulkan compute and falls back to the CPU. It does global illumination and motion blur over a BVH, with a 10-50x speedup on the GPU.</p>
+                <div class="project-tech">
+                    <span class="tech-badge">Vulkan</span>
+                    <span class="tech-badge">C++</span>
+                    <span class="tech-badge">GPU</span>
+                    <span class="tech-badge">BVH</span>
+                </div>
+            </div>
             <div class="project-card">
                 <div class="project-header">
                     <div class="project-icon">💾</div>
-                    <h3 class="project-title">JBOD Manipulation</h3>
+                    <h3 class="project-title">JBOD driver in C</h3>
                 </div>
-                <p class="project-desc">
-                    Write a program in C to iterate through a 1MB JBOD split into disks and blocks and copy the data into a user provided buffer.
-                </p>
+                <p class="project-desc">A storage driver in C for a simulated 1 MB array of disks. It mounts the disks, seeks across disks and blocks, and reads the data into the caller's buffer.</p>
                 <div class="project-tech">
                     <span class="tech-badge">C</span>
                     <span class="tech-badge">Linux</span>
-                    <span class="tech-badge">Makefile</span>
+                    <span class="tech-badge">Make</span>
                 </div>
                 <div class="project-links">
-                    <a href="https://github.com/UDogg/CMPSC311" target="_blank" class="project-link">
-                        <i class="fab fa-github"></i> View Code
-                    </a>
+                    <a href="https://github.com/UDogg/CMPSC311" target="_blank" rel="noopener" class="project-link"><i class="fab fa-github"></i> View Code</a>
                 </div>
             </div>
-
             <div class="project-card">
                 <div class="project-header">
                     <div class="project-icon">🎮</div>
                     <h3 class="project-title">Whack-A-Mole</h3>
                 </div>
-                <p class="project-desc">
-                    Write a program in Python to create a basic Whack-A-Mole game including GUI using pip and pygame packages.
-                </p>
+                <p class="project-desc">The arcade classic in Python and pygame. The moles get the last laugh.</p>
                 <div class="project-tech">
                     <span class="tech-badge">Python</span>
-                    <span class="tech-badge">Pygame</span>
-                    <span class="tech-badge">GUI</span>
+                    <span class="tech-badge">pygame</span>
                 </div>
                 <div class="project-links">
-                    <a href="https://github.com/UDogg/Whack-A-Mole" target="_blank" class="project-link">
-                        <i class="fab fa-github"></i> View Code
-                    </a>
+                    <a href="https://github.com/UDogg/Whack-A-Mole" target="_blank" rel="noopener" class="project-link"><i class="fab fa-github"></i> View Code</a>
                 </div>
             </div>
-
+            <div class="project-card">
+                <div class="project-header">
+                    <div class="project-icon">🧱</div>
+                    <h3 class="project-title">Brick Break</h3>
+                </div>
+                <p class="project-desc">Paddle, ball, bricks, three lives. Written in Python with pygame.</p>
+                <div class="project-tech">
+                    <span class="tech-badge">Python</span>
+                    <span class="tech-badge">pygame</span>
+                </div>
+                <div class="project-links">
+                    <a href="https://github.com/UDogg/brickbreak" target="_blank" rel="noopener" class="project-link"><i class="fab fa-github"></i> View Code</a>
+                </div>
+            </div>
             <div class="project-card">
                 <div class="project-header">
                     <div class="project-icon">👔</div>
                     <h3 class="project-title">Django CRM</h3>
                 </div>
-                <p class="project-desc">
-                    This is a high level customer relationship manager created using Django with full CRUD operations and user authentication.
-                </p>
+                <p class="project-desc">A customer relationship manager in Django, with user accounts and full control over leads, agents and categories.</p>
                 <div class="project-tech">
                     <span class="tech-badge">Python</span>
                     <span class="tech-badge">Django</span>
                     <span class="tech-badge">HTML</span>
                 </div>
                 <div class="project-links">
-                    <a href="https://github.com/UDogg/djanproj" target="_blank" class="project-link">
-                        <i class="fab fa-github"></i> View Code
-                    </a>
+                    <a href="https://github.com/UDogg/djanproj" target="_blank" rel="noopener" class="project-link"><i class="fab fa-github"></i> View Code</a>
                 </div>
             </div>
-
             <div class="project-card">
                 <div class="project-header">
                     <div class="project-icon">☸️</div>
                     <h3 class="project-title">Kubernetes Deployment</h3>
                 </div>
-                <p class="project-desc">
-                    This 3D website was deployed using Kubernetes with container orchestration and auto-scaling capabilities.
-                </p>
+                <p class="project-desc">This website, packed into a container and run on Kubernetes.</p>
                 <div class="project-tech">
                     <span class="tech-badge">Shell</span>
                     <span class="tech-badge">Linux</span>
                     <span class="tech-badge">Kubernetes</span>
                 </div>
                 <div class="project-links">
-                    <a href="https://github.com/UDogg/threejs" target="_blank" class="project-link">
-                        <i class="fab fa-github"></i> View Code
-                    </a>
+                    <a href="https://github.com/UDogg/threejs" target="_blank" rel="noopener" class="project-link"><i class="fab fa-github"></i> View Code</a>
                 </div>
             </div>
-
             <div class="project-card">
                 <div class="project-header">
                     <div class="project-icon">🔷</div>
                     <h3 class="project-title">Learning Prisma</h3>
                 </div>
-                <p class="project-desc">
-                    This is made using TypeScript and Prisma ORM for type-safe database queries with MySQL backend.
-                </p>
+                <p class="project-desc">A small full stack app built to learn data modelling with Prisma, Next.js, GraphQL and PostgreSQL.</p>
                 <div class="project-tech">
                     <span class="tech-badge">TypeScript</span>
+                    <span class="tech-badge">Next.js</span>
                     <span class="tech-badge">Prisma</span>
-                    <span class="tech-badge">MySQL</span>
+                    <span class="tech-badge">PostgreSQL</span>
                 </div>
                 <div class="project-links">
-                    <a href="https://github.com/UDogg/Prisma" target="_blank" class="project-link">
-                        <i class="fab fa-github"></i> View Code
-                    </a>
+                    <a href="https://github.com/UDogg/Prisma" target="_blank" rel="noopener" class="project-link"><i class="fab fa-github"></i> View Code</a>
                 </div>
             </div>
-
             <div class="project-card">
                 <div class="project-header">
                     <div class="project-icon">🔌</div>
-                    <h3 class="project-title">qApply Backend & Frontend</h3>
+                    <h3 class="project-title">qApply</h3>
                 </div>
-                <p class="project-desc">
-                    I learned how to use Django Rest Framework and Test-Driven-Development concepts. I also learned how to catch APIs, resolve CORS errors and dynamically call APIs using Next.js.
-                </p>
+                <p class="project-desc">Where I learned test-driven development with Django Rest Framework, and how to call an API from Next.js without fighting CORS.</p>
                 <div class="project-tech">
                     <span class="tech-badge">TypeScript</span>
                     <span class="tech-badge">Python</span>
@@ -2071,48 +2181,36 @@
                     <span class="tech-badge">Next.js</span>
                 </div>
                 <div class="project-links">
-                    <a href="https://github.com/UDogg/qapply-frontend" target="_blank" class="project-link">
-                        <i class="fab fa-github"></i> View Code
-                    </a>
+                    <a href="https://github.com/UDogg/qapply-frontend" target="_blank" rel="noopener" class="project-link"><i class="fab fa-github"></i> View Code</a>
                 </div>
             </div>
-
             <div class="project-card">
                 <div class="project-header">
                     <div class="project-icon">⚡</div>
-                    <h3 class="project-title">Ziggy - Fastest Zig Calculator</h3>
+                    <h3 class="project-title">Ziggy, the fastest Zig calculator in the world</h3>
                 </div>
-                <p class="project-desc">
-                    I learned how to use Zig and build a simple calculator using it. The fastest Zig calculator in the world!
-                </p>
+                <p class="project-desc">A command line calculator, and my first program in Zig.</p>
                 <div class="project-tech">
                     <span class="tech-badge">Zig</span>
                 </div>
                 <div class="project-links">
-                    <a href="https://github.com/UDogg/ziggy" target="_blank" class="project-link">
-                        <i class="fab fa-github"></i> View Code
-                    </a>
+                    <a href="https://github.com/UDogg/ziggy" target="_blank" rel="noopener" class="project-link"><i class="fab fa-github"></i> View Code</a>
                 </div>
             </div>
-
             <div class="project-card">
                 <div class="project-header">
                     <div class="project-icon">☕</div>
-                    <h3 class="project-title">Spring Boot + Angular</h3>
+                    <h3 class="project-title">Employee manager</h3>
                 </div>
-                <p class="project-desc">
-                    I learned how to use Spring Boot. I also learned how to make APIs, and test them using Postman. First draft frontend was made using Angular.
-                </p>
+                <p class="project-desc">An employee management platform: a Spring Boot API on MySQL, tested with Postman, with a first draft of an Angular frontend.</p>
                 <div class="project-tech">
-                    <span class="tech-badge">TypeScript</span>
                     <span class="tech-badge">Java</span>
                     <span class="tech-badge">Spring Boot</span>
                     <span class="tech-badge">Angular</span>
+                    <span class="tech-badge">MySQL</span>
                 </div>
                 <div class="project-links">
-                    <a href="https://github.com/UDogg/springang" target="_blank" class="project-link">
-                        <i class="fab fa-github"></i> View Code
-                    </a>
+                    <a href="https://github.com/UDogg/springang" target="_blank" rel="noopener" class="project-link"><i class="fab fa-github"></i> View Code</a>
                 </div>
             </div>
         </div>
@@ -2125,15 +2223,16 @@
             <div class="timeline-item">
                 <div class="timeline-dot"></div>
                 <div class="timeline-content">
-                    <div class="timeline-date">Nov 2021 - Dec 2022</div>
-                    <h3 class="timeline-title">IT Support Specialist</h3>
-                    <div class="timeline-company">Penn State Berks</div>
+                    <div class="timeline-date">March 2026 - Present</div>
+                    <h3 class="timeline-title">Backend Developer</h3>
+                    <div class="timeline-company">Fyntune Solutions Pvt. Ltd.</div>
                     <div class="timeline-desc">
                         <ul>
-                            <li>Identifying technical failures by charting the issues faced by students and faculty.</li>
-                            <li>Conducting a solution-oriented procedure to eliminate outlined failures.</li>
-                            <li>Helped instructors establish secure routes to Penn State Network.</li>
-                            <li>Killing, wiping hard drives, reimaging, and updating AIO systems.</li>
+                            <li>Build and maintain RESTful APIs, queued jobs and scheduled commands in PHP/Laravel + MySQL for a digital insurance broker platform; keep ACID guarantees on endorsement, claims and policy-lifecycle workflows.</li>
+                            <li>Integrate TPA (third-party administrator) APIs for claims, endorsements and e-cards, including queue-based dispatch and pulling endorsement documents into member records and enrollment reports.</li>
+                            <li>Built endorsement data-push log APIs with rehit/resubmit eligibility logic and fast employer/queue search; extended policy-expiry mail jobs to notify policy contacts by role.</li>
+                            <li>Extended Redis caching across RM dashboard controllers and found write-key and key-collision bugs in the existing implementation; fixed a family-cover premium carry-over bug.</li>
+                            <li>Diagnose issues across application services, analyze performance bottlenecks, and improve the efficiency and reliability of backend processes that use relational databases and message-driven systems.</li>
                         </ul>
                     </div>
                 </div>
@@ -2141,47 +2240,15 @@
             <div class="timeline-item">
                 <div class="timeline-dot"></div>
                 <div class="timeline-content">
-                    <div class="timeline-date">April 2022 - Dec 2022</div>
-                    <h3 class="timeline-title">Intercultural Mentor</h3>
-                    <div class="timeline-company">Penn State Berks</div>
+                    <div class="timeline-date">Jan 2026 - March 2026</div>
+                    <h3 class="timeline-title">Global Property Consultant</h3>
+                    <div class="timeline-company">Adventum Student Living Pvt. Ltd. (Uniacco)</div>
                     <div class="timeline-desc">
                         <ul>
-                            <li>Assimilation of international student body by minimizing culture shock.</li>
-                            <li>Tracking and curating resources for diversification and utilization of international potential.</li>
-                            <li>Organise events to increase inclusivity to Penn State Community.</li>
-                            <li>Helped students belong in a predominantly white institution (PWI).</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-            <div class="timeline-item">
-                <div class="timeline-dot"></div>
-                <div class="timeline-content">
-                    <div class="timeline-date">May 2023 - June 2023</div>
-                    <h3 class="timeline-title">Full Stack Developer</h3>
-                    <div class="timeline-company">IIT Bombay, Mumbai, India</div>
-                    <div class="timeline-desc">
-                        <ul>
-                            <li>Developing and maintaining frontend web applications using Next.js and GitLab CI/CD.</li>
-                            <li>Developing and maintaining backend web applications using Django, Django Rest Framework and GitLab CI/CD.</li>
-                            <li>Resolved CORS (Cross-Origin Resource Sharing) errors.</li>
-                            <li>My first time working with a full development team and DevOps.</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-            <div class="timeline-item">
-                <div class="timeline-dot"></div>
-                <div class="timeline-content">
-                    <div class="timeline-date">June 2023 - July 2023</div>
-                    <h3 class="timeline-title">Frontend Developer</h3>
-                    <div class="timeline-company">Indian Oil Corporation Limited, Mumbai, India</div>
-                    <div class="timeline-desc">
-                        <ul>
-                            <li>Developing and maintaining frontend web applications using React.js and Vercel CI/CD.</li>
-                            <li>Creating a contact email using EmailJS, Figma, UI/UX, and React.js.</li>
-                            <li>Resolved CORS (Cross-Origin Resource Sharing) errors.</li>
-                            <li>Solo research display of Information Services Team of a Fortune 500 company.</li>
+                            <li>First point of contact for student inquiries, handling high volumes of calls and chats to qualify leads by budget, course city and accommodation preferences.</li>
+                            <li>Handed qualified leads to the sales team, and met daily and weekly targets for lead qualification, talk time and appointment setting.</li>
+                            <li>Maintained CRM records, categorizing leads by intent and follow-up priority.</li>
+                            <li>Identified student pain points and objections, and passed that feedback to the marketing team to refine targeting.</li>
                         </ul>
                     </div>
                 </div>
@@ -2194,9 +2261,9 @@
                     <div class="timeline-company">Penn State University Police</div>
                     <div class="timeline-desc">
                         <ul>
-                            <li>Guide and assist students, faculty, and staff with parking and traffic concerns.</li>
-                            <li>Maintain a safe and secure environment for students, faculty, and staff.</li>
-                            <li>Assist with traffic control and crowd control at special events.</li>
+                            <li>Guided and assisted students, faculty, and staff with parking and traffic concerns.</li>
+                            <li>Maintained a safe and secure environment for students, faculty, and staff.</li>
+                            <li>Assisted with traffic control and crowd control at special events.</li>
                             <li>Helped the UPPS with patrolling and security of one of the largest campuses in the US.</li>
                         </ul>
                     </div>
@@ -2205,16 +2272,15 @@
             <div class="timeline-item">
                 <div class="timeline-dot"></div>
                 <div class="timeline-content">
-                    <div class="timeline-date">Jan 2026 - March 2026</div>
-                    <h3 class="timeline-title">Global Property Consultant | Lead Qualification Team</h3>
-                    <div class="timeline-company">UniAcco Student Accommodation</div>
+                    <div class="timeline-date">June 2023 - July 2023</div>
+                    <h3 class="timeline-title">Frontend Developer</h3>
+                    <div class="timeline-company">Indian Oil Corporation Limited</div>
                     <div class="timeline-desc">
                         <ul>
-                            <li>Served as the first point of contact for student inquiries, managing high volumes of inbound and outbound calls/chats to qualify leads based on budget, course city, and accommodation preferences.</li>
-                            <li>Collaborated closely with the sales team to ensure a seamless handoff of qualified leads, resulting in a higher conversion rate and a more efficient sales pipeline.</li>
-                            <li>Maintained and updated Customer Relationship Management (CRM) systems with accurate lead data, categorizing leads by intent and follow-up priority.</li>
-                            <li>Identified student pain points and objections regarding student housing, providing feedback to the marketing team to refine targeting strategies.</li>
-                            <li>Achieved daily and weekly targets for lead qualification, talk time, and appointment setting, directly contributing to Uniacco’s occupancy rates.</li>
+                            <li>Developed React.js dashboards on Vercel CI/CD.</li>
+                            <li>Built an internal contact email workflow using EmailJS, Figma, and React.</li>
+                            <li>Resolved CORS (Cross-Origin Resource Sharing) errors.</li>
+                            <li>Solo research display of Information Services Team of a Fortune 500 company.</li>
                         </ul>
                     </div>
                 </div>
@@ -2222,15 +2288,47 @@
             <div class="timeline-item">
                 <div class="timeline-dot"></div>
                 <div class="timeline-content">
-                    <div class="timeline-date">March 2026 - Present</div>
-                    <h3 class="timeline-title">Back End Developer | Insuretech Platform Engineering | PHP/Laravel Developer</h3>
-                    <div class="timeline-company">FynTune Solution Private Limited</div>
+                    <div class="timeline-date">May 2023 - June 2023</div>
+                    <h3 class="timeline-title">Full Stack Developer</h3>
+                    <div class="timeline-company">IIT Bombay</div>
                     <div class="timeline-desc">
                         <ul>
-                            <li>My work focuses on designing and implementing reliable service-layer components that enable secure, scalable communication between APIs, databases, and distributed services operating in production environments.</li>
-                            <li>I collaborate with cross-functional engineering teams to build backend functionality that supports high-availability systems responsible for managing convoluted insurance workflows, transactional data, and service communication across microservice architectures. </li>
-                            <li>A significant part of my day-to-day work involves diagnosing systemic issues across application services, analyzing performance bottlenecks, and improving the efficiency and reliability of backend processes interacting with relational databases and message-driven systems.</li>
-                            <li>Working within the insurtech domain also requires navigating the broader architectural and operational constraints of financial software systems.</li>
+                            <li>Built Next.js frontends, integrated with GitLab CI/CD pipelines.</li>
+                            <li>Scaled Django and Django Rest Framework backend APIs, integrated with GitLab CI/CD pipelines.</li>
+                            <li>Resolved CORS (Cross-Origin Resource Sharing) errors.</li>
+                            <li>Worked with a full development team and DevOps for the first time.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-date">April 2022 - Dec 2022</div>
+                    <h3 class="timeline-title">Intercultural Mentor</h3>
+                    <div class="timeline-company">Penn State Berks</div>
+                    <div class="timeline-desc">
+                        <ul>
+                            <li>Helped international students settle in and get past culture shock.</li>
+                            <li>Found and curated resources for international students.</li>
+                            <li>Organized events to increase inclusivity in the Penn State community.</li>
+                            <li>Helped students belong in a predominantly white institution (PWI).</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-date">Nov 2021 - Dec 2022</div>
+                    <h3 class="timeline-title">IT Support Specialist</h3>
+                    <div class="timeline-company">Penn State Berks</div>
+                    <div class="timeline-desc">
+                        <ul>
+                            <li>Identified technical failures by charting the issues faced by students and faculty.</li>
+                            <li>Worked out fixes for the failures found.</li>
+                            <li>Helped instructors establish secure routes to the Penn State network.</li>
+                            <li>Wiped hard drives, and reimaged and updated AIO systems.</li>
                         </ul>
                     </div>
                 </div>
@@ -2284,27 +2382,19 @@
         <div class="facts-grid">
             <div class="fact-card">
                 <span class="fact-icon">🎹</span>
-                <p class="fact-text">
-                    I've played the synthesizer for over 6 years (classical & waltz lover).
-                </p>
+                <p class="fact-text">I've played the synthesizer for over six years, mostly classical pieces and waltzes.</p>
             </div>
             <div class="fact-card">
                 <span class="fact-icon">📚</span>
-                <p class="fact-text">
-                    Sci-fi, anime, and light novels are my creative recharge.
-                </p>
+                <p class="fact-text">I recharge on sci-fi, anime and light novels.</p>
             </div>
             <div class="fact-card">
                 <span class="fact-icon">💡</span>
-                <p class="fact-text">
-                    My favorite part of coding? The "aha" moment when something finally works.
-                </p>
+                <p class="fact-text">My favourite part of coding is the "aha" moment when it finally works.</p>
             </div>
             <div class="fact-card">
                 <span class="fact-icon">🎮</span>
-                <p class="fact-text">
-                    I literally post tech memes on my entire Instagram. No regrets.
-                </p>
+                <p class="fact-text">My entire Instagram is tech memes. No regrets.</p>
             </div>
         </div>
     </section>
@@ -2341,9 +2431,17 @@
     <!-- Footer -->
     <footer>
         <p class="footer-text">
-            Made with <span class="heart">❤️</span> and lots of <span class="emoji-burst">☕</span> by Utkarsh Choudhary © 2025
+            Made with <span class="heart">❤️</span> and lots of <span class="emoji-burst">☕</span> by Utkarsh Choudhary © <span id="year">2026</span>
         </p>
     </footer>
+
+    <!-- Command palette: Ctrl+K -->
+    <dialog id="palette" aria-label="Search this site">
+        <input type="text" role="combobox" aria-expanded="true" aria-controls="palette-list" aria-autocomplete="list" aria-label="Search" placeholder="Jump to a project, page or link" autocomplete="off" spellcheck="false" enterkeyhint="go">
+        <ul id="palette-list" role="listbox" aria-label="Results"></ul>
+        <p class="palette-empty" role="status"></p>
+    </dialog>
+    <script src="site.js"></script>
 
     <!-- Terminal Window -->
     <div class="terminal-window" id="terminal">
@@ -2368,6 +2466,13 @@
         window.addEventListener('load', () => {
             setTimeout(() => {
                 document.getElementById('loader').classList.add('hidden');
+                // Trigger confetti
+                confetti({
+                    particleCount: 100,
+                    spread: 70,
+                    origin: { y: 0.6 },
+                    colors: ['#e0719a', '#4fb0c6', '#e6b450', '#6fbf73']
+                });
                 ScrollTrigger.refresh();
                 animateStack('#lang-stack');
                 animateStack('#framework-stack');
@@ -2433,11 +2538,11 @@
         interactiveElements.forEach(el => {
             el.addEventListener('mouseenter', () => {
                 cursor.style.transform = 'scale(1.5)';
-                cursor.style.borderColor = '#dfe4ea';
+                cursor.style.borderColor = '#e0719a';
             });
             el.addEventListener('mouseleave', () => {
                 cursor.style.transform = 'scale(1)';
-                cursor.style.borderColor = '#9db4c8';
+                cursor.style.borderColor = '#4fb0c6';
             });
         });
 
@@ -2691,7 +2796,7 @@
 
                 // Lead character: bright white. Previous chars already on canvas fade to green
                 // via the rgba fill above — no need to separately color them
-                mctx.fillStyle = drops[i] > 2 ? '#56677a' : '#dfe4ea';
+                mctx.fillStyle = drops[i] > 2 ? '#6fbf73' : '#fff';
                 mctx.fillText(char, i * fs, y);
 
                 if (y > mc.height && Math.random() > 0.975) {
@@ -2730,7 +2835,7 @@
                 this.size = Math.random() * 2 + 0.5;
                 this.speedX = Math.random() * 1 - 0.5;
                 this.speedY = Math.random() * 1 - 0.5;
-                this.color = Math.random() > 0.5 ? '#9db4c8' : '#dfe4ea';
+                this.color = Math.random() > 0.5 ? '#4fb0c6' : '#e0719a';
             }
 
             update() {
@@ -2869,7 +2974,7 @@
                             char = this.randomChar();
                             this.queue[i].char = char;
                         }
-                        output += `<span style="color: var(--accent)">${char}</span>`;
+                        output += `<span style="color: var(--teal)">${char}</span>`;
                     } else {
                         output += from;
                     }
@@ -2960,7 +3065,7 @@
                     x: e.clientX / window.innerWidth,
                     y: e.clientY / window.innerHeight
                 },
-                colors: ['#dfe4ea', '#9db4c8', '#56677a'],
+                colors: ['#e0719a', '#4fb0c6', '#e6b450', '#6fbf73'],
                 // Remove disableForReducedMotion — let it always fire
             });
         });
