@@ -175,6 +175,106 @@
             100% { background-position: 0% 50%; }
         }
 
+        #open-palette {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 9px 14px;
+            border: 1px solid rgba(79, 176, 198, 0.5);
+            border-radius: 10px;
+            background: rgba(79, 176, 198, 0.1);
+            color: #fff;
+            font: inherit;
+            cursor: inherit;
+            transition: background 0.3s, border-color 0.3s;
+        }
+
+        #open-palette:hover {
+            background: rgba(224, 113, 154, 0.2);
+            border-color: var(--pink);
+        }
+
+        #open-palette kbd {
+            padding: 2px 7px;
+            border-radius: 5px;
+            background: rgba(255, 255, 255, 0.12);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+        }
+
+        #palette {
+            width: min(620px, calc(100vw - 32px));
+            max-height: min(560px, 76vh);
+            margin: 12vh auto auto;
+            padding: 0;
+            border: 2px solid rgba(79, 176, 198, 0.5);
+            border-radius: 18px;
+            background: #171b20;
+            color: #fff;
+            font-family: 'Space Grotesk', sans-serif;
+            cursor: auto;
+            overflow: hidden;
+        }
+
+        #palette[open] {
+            display: flex;
+            flex-direction: column;
+        }
+
+        #palette::backdrop {
+            background: rgba(14, 16, 18, 0.75);
+        }
+
+        #palette input {
+            padding: 20px 24px;
+            border: 0;
+            border-bottom: 1px solid rgba(79, 176, 198, 0.3);
+            background: none;
+            color: #fff;
+            font: inherit;
+            font-size: 1.15rem;
+            outline: none;
+        }
+
+        #palette ul {
+            flex: 1;
+            overflow-y: auto;
+            padding: 8px;
+            list-style: none;
+        }
+
+        #palette li {
+            display: grid;
+            grid-template-columns: 1.8em 1fr auto;
+            gap: 12px;
+            align-items: center;
+            padding: 11px 16px;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        #palette li span {
+            color: var(--teal);
+            text-align: center;
+        }
+
+        #palette li b {
+            font-weight: 500;
+        }
+
+        #palette li small {
+            color: #aab4bd;
+        }
+
+        #palette li[aria-selected="true"] {
+            background: rgba(79, 176, 198, 0.2);
+        }
+
+        .palette-empty:not(:empty) {
+            padding: 0 24px 24px;
+            color: #aab4bd;
+        }
+
         .nav-links {
             display: flex;
             gap: 30px;
@@ -1381,6 +1481,10 @@
                 display: none;
             }
 
+            #open-palette kbd {
+                display: none;
+            }
+
             .custom-cursor, .cursor-follower {
                 display: none;
             }
@@ -1641,6 +1745,7 @@
                 <li><a href="#testimonials">Testimonials</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
+            <button type="button" id="open-palette" aria-haspopup="dialog"><i class="fas fa-search" aria-hidden="true"></i> Search <kbd>Ctrl K</kbd></button>
         </div>
     </nav>
 
@@ -1687,19 +1792,10 @@
         <h2 class="section-title">ABOUT ME</h2>
         <div class="about-content">
             <div class="about-text">
-                <p>
-                    I'm a <span class="highlight">full-stack developer</span> and NLP enthusiast who thrives on building elegant, performant systems that bridge logic and creativity.
-                </p>
-                <p>
-                    From <span class="highlight">systems programming</span> to <span class="highlight">modern web apps</span> to <span class="highlight">AI integration</span>, I love exploring how different layers of computing fit together.
-                </p>
-                <p>
-                    I experiment fearlessly, learn obsessively, and share openly — whether that's code, insight, or a fun tech meme. Oh, and yes — I use emojis <span class="highlight">way too much</span> 😄.
-                </p>
-                <p>
-                    <strong>B.Sc. Computer Science</strong> • Penn State University (2021-2025)<br>
-                    <strong>Relevant Coursework:</strong> OS, Compiler Design, Data Structures & Algorithms, Distributed Systems, Concurrency, Virtual Memory, Debugging, Theory of Computation & Profiling
-                </p>
+                <p>I'm a backend developer at Fyntune Solutions in Mumbai, working on the PHP/<span class="highlight">Laravel</span> and <span class="highlight">MySQL</span> services behind a digital insurance broker platform. I have a B.S. in Computer Science from Penn State.</p>
+                <p>After hours I build systems software, then try to break it. <span class="highlight">DistKV</span>, my multi-<span class="highlight">Raft</span> key-value store, has been through 42 fault-injection runs, including killing its leader under load.</p>
+                <p>I like knowing how every layer works, from memory allocators to browser animation. When I learn something I share it as code, a write-up or a tech meme.</p>
+                <p><strong>B.S. Computer Science</strong> • The Pennsylvania State University (Aug 2021 - Aug 2025)<br><strong>Relevant coursework:</strong> Operating Systems, Compiler Design, Data Structures &amp; Algorithms, Distributed Systems, Concurrency, Virtual Memory, Debugging, Theory of Computation, Profiling.<br><strong>Campus roles (Oct 2021 - Jul 2025):</strong> Teaching Assistant, UPPS Auxiliary Officer, IT Support, Intercultural Mentor.</p>
             </div>
             <div class="about-image-wrapper">
                 <div class="hologram-effect"></div>
@@ -1853,12 +1949,73 @@
         <div class="projects-grid">
             <div class="project-card">
                 <div class="project-header">
+                    <div class="project-icon">🗄️</div>
+                    <h3 class="project-title">DistKV</h3>
+                </div>
+                <p class="project-desc">A key-value store that keeps answering when servers die. It runs 24 Raft shards, three copies each, with leader leases, leadership transfer and a group-commit log. In a 42-run fault-injection study, 11 of 12 faults caused zero failed requests, and a crashed leader was replaced in 796 ms.</p>
+                <div class="project-tech">
+                    <span class="tech-badge">Go</span>
+                    <span class="tech-badge">Raft</span>
+                    <span class="tech-badge">Distributed systems</span>
+                </div>
+                <div class="project-links">
+                    <a href="https://github.com/UDogg/DistKV" target="_blank" rel="noopener" class="project-link"><i class="fab fa-github"></i> View Code</a>
+                    <a href="https://threejs-black.vercel.app/projects/distkv/" target="_blank" rel="noopener" class="project-link"><i class="fas fa-book-open"></i> Read the Story</a>
+                </div>
+            </div>
+            <div class="project-card">
+                <div class="project-header">
+                    <div class="project-icon">🛒</div>
+                    <h3 class="project-title">Babel Bazaar</h3>
+                </div>
+                <p class="project-desc">An online shop written in several languages on purpose, to show that one service can fail without taking the rest down. It has a storefront, an admin panel and a Go gateway in front of every core service, and runs entirely on your own machine.</p>
+                <div class="project-tech">
+                    <span class="tech-badge">Go</span>
+                    <span class="tech-badge">Microservices</span>
+                    <span class="tech-badge">Docker Compose</span>
+                </div>
+                <div class="project-links">
+                    <a href="https://github.com/UDogg/ecom" target="_blank" rel="noopener" class="project-link"><i class="fab fa-github"></i> View Code</a>
+                </div>
+            </div>
+            <div class="project-card">
+                <div class="project-header">
+                    <div class="project-icon">🕯️</div>
+                    <h3 class="project-title">SiegeSeal</h3>
+                </div>
+                <p class="project-desc">Signed messaging for people who don't trust the channel, or each other. Altering a letter, forging one or denying you sent it leaves proof. It is a C++17 library, a command line tool and a simulation, plus a classroom web app that speaks the same protocol.</p>
+                <div class="project-tech">
+                    <span class="tech-badge">C++17</span>
+                    <span class="tech-badge">Cryptography</span>
+                    <span class="tech-badge">Web app</span>
+                </div>
+                <div class="project-links">
+                    <a href="https://github.com/UDogg/SiegeSeal" target="_blank" rel="noopener" class="project-link"><i class="fab fa-github"></i> View Code</a>
+                    <a href="https://threejs-black.vercel.app/projects/siegeseal/" target="_blank" rel="noopener" class="project-link"><i class="fas fa-book-open"></i> Read the Story</a>
+                </div>
+            </div>
+            <div class="project-card">
+                <div class="project-header">
+                    <div class="project-icon">🔑</div>
+                    <h3 class="project-title">ForgeKey</h3>
+                </div>
+                <p class="project-desc">A password and cryptography toolkit that never leaves your browser. It rebuilds the same strong password from memory every time, and handles encryption, secret links, signatures, secret sharing and 2FA codes.</p>
+                <div class="project-tech">
+                    <span class="tech-badge">JavaScript</span>
+                    <span class="tech-badge">Cryptography</span>
+                    <span class="tech-badge">Argon2id</span>
+                    <span class="tech-badge">ML-KEM</span>
+                </div>
+                <div class="project-links">
+                    <a href="https://udogg.github.io/password.html" target="_blank" rel="noopener" class="project-link"><i class="fas fa-external-link-alt"></i> Open It</a>
+                </div>
+            </div>
+            <div class="project-card">
+                <div class="project-header">
                     <div class="project-icon">🧵</div>
                     <h3 class="project-title">ThreadFS</h3>
                 </div>
-                <p class="project-desc">
-                    User-Level Threading Library & Scheduler. Built a coroutine runtime with work-stealing and epoll/kqueue integration using C++ green threads with MLFQ scheduler and async I/O.
-                </p>
+                <p class="project-desc">A user-level threading library and scheduler. Its C++ coroutine runtime uses work stealing, an MLFQ scheduler and epoll/kqueue async I/O to reach 3-5x the throughput of pthreads.</p>
                 <div class="project-tech">
                     <span class="tech-badge">C++</span>
                     <span class="tech-badge">Coroutines</span>
@@ -1866,205 +2023,157 @@
                     <span class="tech-badge">MLFQ</span>
                 </div>
             </div>
-
-            <div class="project-card">
-                <div class="project-header">
-                    <div class="project-icon">🗄️</div>
-                    <h3 class="project-title">DistKV</h3>
-                </div>
-                <p class="project-desc">
-                    Distributed Key-Value Store. Raft-based, sharded cache implemented in Go with leader election, replication, and sharding for fault-tolerant distributed storage.
-                </p>
-                <div class="project-tech">
-                    <span class="tech-badge">Go</span>
-                    <span class="tech-badge">Raft</span>
-                    <span class="tech-badge">Distributed Systems</span>
-                    <span class="tech-badge">Sharding</span>
-                </div>
-                <div class="project-links">
-                    <a href="https://github.com/UDogg/DistKV" target="_blank" class="project-link">
-                        <i class="fab fa-github"></i> View Code
-                    </a>
-                </div>
-            </div>
-
-            <div class="project-card">
-                <div class="project-header">
-                    <div class="project-icon">🔍</div>
-                    <h3 class="project-title">MemAnalyzer</h3>
-                </div>
-                <p class="project-desc">
-                    Dynamic Memory Profiler. GCC-based leak & bug detector that detects memory bugs (use-after-free, leaks, fragmentation) in C projects with interactive React/D3 dashboards.
-                </p>
-                <div class="project-tech">
-                    <span class="tech-badge">GCC</span>
-                    <span class="tech-badge">C</span>
-                    <span class="tech-badge">React</span>
-                    <span class="tech-badge">D3.js</span>
-                </div>
-                <div class="project-links">
-                    <a href="https://github.com/UDogg/MemAnalyzer" target="_blank" class="project-link">
-                        <i class="fab fa-github"></i> View Code
-                    </a>
-                </div>
-            </div>
-
-            <div class="project-card">
-                <div class="project-header">
-                    <div class="project-icon">📊</div>
-                    <h3 class="project-title">MonitoringStack</h3>
-                </div>
-                <p class="project-desc">
-                    Observability Platform. End-to-end metrics pipeline with Go agents → TSDB → React/D3 dashboard. Built alerting and dashboards scaled to 200+ nodes.
-                </p>
-                <div class="project-tech">
-                    <span class="tech-badge">Go</span>
-                    <span class="tech-badge">TSDB</span>
-                    <span class="tech-badge">React</span>
-                    <span class="tech-badge">D3.js</span>
-                </div>
-            </div>
-
-            <div class="project-card">
-                <div class="project-header">
-                    <div class="project-icon">🎨</div>
-                    <h3 class="project-title">Ray Tracer</h3>
-                </div>
-                <p class="project-desc">
-                    Hybrid CPU/GPU Renderer. Vulkan compute with CPU fallback implementing BVH, global illumination, and motion blur for high-performance ray tracing.
-                </p>
-                <div class="project-tech">
-                    <span class="tech-badge">Vulkan</span>
-                    <span class="tech-badge">C++</span>
-                    <span class="tech-badge">GPU Computing</span>
-                    <span class="tech-badge">BVH</span>
-                </div>
-            </div>
-
             <div class="project-card">
                 <div class="project-header">
                     <div class="project-icon">🛡️</div>
                     <h3 class="project-title">SecLint</h3>
                 </div>
-                <p class="project-desc">
-                    Static Bug Detector. Clang/LLVM concurrency & security linter that detects race conditions, deadlocks, and overflows in real codebases.
-                </p>
+                <p class="project-desc">A Clang/LLVM linter for concurrency and security bugs. It finds races, deadlocks and overflows with 20% higher precision than existing tools.</p>
                 <div class="project-tech">
                     <span class="tech-badge">LLVM</span>
                     <span class="tech-badge">Clang</span>
-                    <span class="tech-badge">Static Analysis</span>
+                    <span class="tech-badge">Static analysis</span>
                     <span class="tech-badge">Security</span>
                 </div>
             </div>
-
+            <div class="project-card">
+                <div class="project-header">
+                    <div class="project-icon">📊</div>
+                    <h3 class="project-title">MonitoringStack</h3>
+                </div>
+                <p class="project-desc">A complete metrics pipeline, from Go agents through a time-series database to React and D3 dashboards with alerts. Scaled to 200+ nodes with queries under 50 ms.</p>
+                <div class="project-tech">
+                    <span class="tech-badge">Go</span>
+                    <span class="tech-badge">TSDB</span>
+                    <span class="tech-badge">React</span>
+                    <span class="tech-badge">D3</span>
+                </div>
+            </div>
+            <div class="project-card">
+                <div class="project-header">
+                    <div class="project-icon">🔍</div>
+                    <h3 class="project-title">MemAnalyzer</h3>
+                </div>
+                <p class="project-desc">A runtime memory bug detector for C. It hooks every heap call to catch leaks, double frees, overflows and writes after free, then shows them on an interactive React and D3 dashboard.</p>
+                <div class="project-tech">
+                    <span class="tech-badge">GCC</span>
+                    <span class="tech-badge">C</span>
+                    <span class="tech-badge">React</span>
+                    <span class="tech-badge">D3</span>
+                </div>
+                <div class="project-links">
+                    <a href="https://github.com/UDogg/MemAnalyzer" target="_blank" rel="noopener" class="project-link"><i class="fab fa-github"></i> View Code</a>
+                    <a href="https://threejs-black.vercel.app/projects/memanalyzer/" target="_blank" rel="noopener" class="project-link"><i class="fas fa-book-open"></i> Read the Story</a>
+                </div>
+            </div>
+            <div class="project-card">
+                <div class="project-header">
+                    <div class="project-icon">🎨</div>
+                    <h3 class="project-title">RayTracer</h3>
+                </div>
+                <p class="project-desc">A hybrid renderer that runs on Vulkan compute and falls back to the CPU. It does global illumination and motion blur over a BVH, with a 10-50x speedup on the GPU.</p>
+                <div class="project-tech">
+                    <span class="tech-badge">Vulkan</span>
+                    <span class="tech-badge">C++</span>
+                    <span class="tech-badge">GPU</span>
+                    <span class="tech-badge">BVH</span>
+                </div>
+            </div>
             <div class="project-card">
                 <div class="project-header">
                     <div class="project-icon">💾</div>
-                    <h3 class="project-title">JBOD Manipulation</h3>
+                    <h3 class="project-title">JBOD driver in C</h3>
                 </div>
-                <p class="project-desc">
-                    Write a program in C to iterate through a 1MB JBOD split into disks and blocks and copy the data into a user provided buffer.
-                </p>
+                <p class="project-desc">A storage driver in C for a simulated 1 MB array of disks. It mounts the disks, seeks across disks and blocks, and reads the data into the caller's buffer.</p>
                 <div class="project-tech">
                     <span class="tech-badge">C</span>
                     <span class="tech-badge">Linux</span>
-                    <span class="tech-badge">Makefile</span>
+                    <span class="tech-badge">Make</span>
                 </div>
                 <div class="project-links">
-                    <a href="https://github.com/UDogg/CMPSC311" target="_blank" class="project-link">
-                        <i class="fab fa-github"></i> View Code
-                    </a>
+                    <a href="https://github.com/UDogg/CMPSC311" target="_blank" rel="noopener" class="project-link"><i class="fab fa-github"></i> View Code</a>
                 </div>
             </div>
-
             <div class="project-card">
                 <div class="project-header">
                     <div class="project-icon">🎮</div>
                     <h3 class="project-title">Whack-A-Mole</h3>
                 </div>
-                <p class="project-desc">
-                    Write a program in Python to create a basic Whack-A-Mole game including GUI using pip and pygame packages.
-                </p>
+                <p class="project-desc">The arcade classic in Python and pygame. The moles get the last laugh.</p>
                 <div class="project-tech">
                     <span class="tech-badge">Python</span>
-                    <span class="tech-badge">Pygame</span>
-                    <span class="tech-badge">GUI</span>
+                    <span class="tech-badge">pygame</span>
                 </div>
                 <div class="project-links">
-                    <a href="https://github.com/UDogg/Whack-A-Mole" target="_blank" class="project-link">
-                        <i class="fab fa-github"></i> View Code
-                    </a>
+                    <a href="https://github.com/UDogg/Whack-A-Mole" target="_blank" rel="noopener" class="project-link"><i class="fab fa-github"></i> View Code</a>
                 </div>
             </div>
-
+            <div class="project-card">
+                <div class="project-header">
+                    <div class="project-icon">🧱</div>
+                    <h3 class="project-title">Brick Break</h3>
+                </div>
+                <p class="project-desc">Paddle, ball, bricks, three lives. Written in Python with pygame.</p>
+                <div class="project-tech">
+                    <span class="tech-badge">Python</span>
+                    <span class="tech-badge">pygame</span>
+                </div>
+                <div class="project-links">
+                    <a href="https://github.com/UDogg/brickbreak" target="_blank" rel="noopener" class="project-link"><i class="fab fa-github"></i> View Code</a>
+                </div>
+            </div>
             <div class="project-card">
                 <div class="project-header">
                     <div class="project-icon">👔</div>
                     <h3 class="project-title">Django CRM</h3>
                 </div>
-                <p class="project-desc">
-                    This is a high level customer relationship manager created using Django with full CRUD operations and user authentication.
-                </p>
+                <p class="project-desc">A customer relationship manager in Django, with user accounts and full control over leads, agents and categories.</p>
                 <div class="project-tech">
                     <span class="tech-badge">Python</span>
                     <span class="tech-badge">Django</span>
                     <span class="tech-badge">HTML</span>
                 </div>
                 <div class="project-links">
-                    <a href="https://github.com/UDogg/djanproj" target="_blank" class="project-link">
-                        <i class="fab fa-github"></i> View Code
-                    </a>
+                    <a href="https://github.com/UDogg/djanproj" target="_blank" rel="noopener" class="project-link"><i class="fab fa-github"></i> View Code</a>
                 </div>
             </div>
-
             <div class="project-card">
                 <div class="project-header">
                     <div class="project-icon">☸️</div>
                     <h3 class="project-title">Kubernetes Deployment</h3>
                 </div>
-                <p class="project-desc">
-                    This 3D website was deployed using Kubernetes with container orchestration and auto-scaling capabilities.
-                </p>
+                <p class="project-desc">This website, packed into a container and run on Kubernetes.</p>
                 <div class="project-tech">
                     <span class="tech-badge">Shell</span>
                     <span class="tech-badge">Linux</span>
                     <span class="tech-badge">Kubernetes</span>
                 </div>
                 <div class="project-links">
-                    <a href="https://github.com/UDogg/threejs" target="_blank" class="project-link">
-                        <i class="fab fa-github"></i> View Code
-                    </a>
+                    <a href="https://github.com/UDogg/threejs" target="_blank" rel="noopener" class="project-link"><i class="fab fa-github"></i> View Code</a>
                 </div>
             </div>
-
             <div class="project-card">
                 <div class="project-header">
                     <div class="project-icon">🔷</div>
                     <h3 class="project-title">Learning Prisma</h3>
                 </div>
-                <p class="project-desc">
-                    This is made using TypeScript and Prisma ORM for type-safe database queries with MySQL backend.
-                </p>
+                <p class="project-desc">A small full stack app built to learn data modelling with Prisma, Next.js, GraphQL and PostgreSQL.</p>
                 <div class="project-tech">
                     <span class="tech-badge">TypeScript</span>
+                    <span class="tech-badge">Next.js</span>
                     <span class="tech-badge">Prisma</span>
-                    <span class="tech-badge">MySQL</span>
+                    <span class="tech-badge">PostgreSQL</span>
                 </div>
                 <div class="project-links">
-                    <a href="https://github.com/UDogg/Prisma" target="_blank" class="project-link">
-                        <i class="fab fa-github"></i> View Code
-                    </a>
+                    <a href="https://github.com/UDogg/Prisma" target="_blank" rel="noopener" class="project-link"><i class="fab fa-github"></i> View Code</a>
                 </div>
             </div>
-
             <div class="project-card">
                 <div class="project-header">
                     <div class="project-icon">🔌</div>
-                    <h3 class="project-title">qApply Backend & Frontend</h3>
+                    <h3 class="project-title">qApply</h3>
                 </div>
-                <p class="project-desc">
-                    I learned how to use Django Rest Framework and Test-Driven-Development concepts. I also learned how to catch APIs, resolve CORS errors and dynamically call APIs using Next.js.
-                </p>
+                <p class="project-desc">Where I learned test-driven development with Django Rest Framework, and how to call an API from Next.js without fighting CORS.</p>
                 <div class="project-tech">
                     <span class="tech-badge">TypeScript</span>
                     <span class="tech-badge">Python</span>
@@ -2072,48 +2181,36 @@
                     <span class="tech-badge">Next.js</span>
                 </div>
                 <div class="project-links">
-                    <a href="https://github.com/UDogg/qapply-frontend" target="_blank" class="project-link">
-                        <i class="fab fa-github"></i> View Code
-                    </a>
+                    <a href="https://github.com/UDogg/qapply-frontend" target="_blank" rel="noopener" class="project-link"><i class="fab fa-github"></i> View Code</a>
                 </div>
             </div>
-
             <div class="project-card">
                 <div class="project-header">
                     <div class="project-icon">⚡</div>
-                    <h3 class="project-title">Ziggy - Fastest Zig Calculator</h3>
+                    <h3 class="project-title">Ziggy, the fastest Zig calculator in the world</h3>
                 </div>
-                <p class="project-desc">
-                    I learned how to use Zig and build a simple calculator using it. The fastest Zig calculator in the world!
-                </p>
+                <p class="project-desc">A command line calculator, and my first program in Zig.</p>
                 <div class="project-tech">
                     <span class="tech-badge">Zig</span>
                 </div>
                 <div class="project-links">
-                    <a href="https://github.com/UDogg/ziggy" target="_blank" class="project-link">
-                        <i class="fab fa-github"></i> View Code
-                    </a>
+                    <a href="https://github.com/UDogg/ziggy" target="_blank" rel="noopener" class="project-link"><i class="fab fa-github"></i> View Code</a>
                 </div>
             </div>
-
             <div class="project-card">
                 <div class="project-header">
                     <div class="project-icon">☕</div>
-                    <h3 class="project-title">Spring Boot + Angular</h3>
+                    <h3 class="project-title">Employee manager</h3>
                 </div>
-                <p class="project-desc">
-                    I learned how to use Spring Boot. I also learned how to make APIs, and test them using Postman. First draft frontend was made using Angular.
-                </p>
+                <p class="project-desc">An employee management platform: a Spring Boot API on MySQL, tested with Postman, with a first draft of an Angular frontend.</p>
                 <div class="project-tech">
-                    <span class="tech-badge">TypeScript</span>
                     <span class="tech-badge">Java</span>
                     <span class="tech-badge">Spring Boot</span>
                     <span class="tech-badge">Angular</span>
+                    <span class="tech-badge">MySQL</span>
                 </div>
                 <div class="project-links">
-                    <a href="https://github.com/UDogg/springang" target="_blank" class="project-link">
-                        <i class="fab fa-github"></i> View Code
-                    </a>
+                    <a href="https://github.com/UDogg/springang" target="_blank" rel="noopener" class="project-link"><i class="fab fa-github"></i> View Code</a>
                 </div>
             </div>
         </div>
@@ -2126,15 +2223,16 @@
             <div class="timeline-item">
                 <div class="timeline-dot"></div>
                 <div class="timeline-content">
-                    <div class="timeline-date">Nov 2021 - Dec 2022</div>
-                    <h3 class="timeline-title">IT Support Specialist</h3>
-                    <div class="timeline-company">Penn State Berks</div>
+                    <div class="timeline-date">March 2026 - Present</div>
+                    <h3 class="timeline-title">Backend Developer</h3>
+                    <div class="timeline-company">Fyntune Solutions Pvt. Ltd.</div>
                     <div class="timeline-desc">
                         <ul>
-                            <li>Identifying technical failures by charting the issues faced by students and faculty.</li>
-                            <li>Conducting a solution-oriented procedure to eliminate outlined failures.</li>
-                            <li>Helped instructors establish secure routes to Penn State Network.</li>
-                            <li>Killing, wiping hard drives, reimaging, and updating AIO systems.</li>
+                            <li>Build and maintain RESTful APIs, queued jobs and scheduled commands in PHP/Laravel + MySQL for a digital insurance broker platform; keep ACID guarantees on endorsement, claims and policy-lifecycle workflows.</li>
+                            <li>Integrate TPA (third-party administrator) APIs for claims, endorsements and e-cards, including queue-based dispatch and pulling endorsement documents into member records and enrollment reports.</li>
+                            <li>Built endorsement data-push log APIs with rehit/resubmit eligibility logic and fast employer/queue search; extended policy-expiry mail jobs to notify policy contacts by role.</li>
+                            <li>Extended Redis caching across RM dashboard controllers and found write-key and key-collision bugs in the existing implementation; fixed a family-cover premium carry-over bug.</li>
+                            <li>Diagnose issues across application services, analyze performance bottlenecks, and improve the efficiency and reliability of backend processes that use relational databases and message-driven systems.</li>
                         </ul>
                     </div>
                 </div>
@@ -2142,47 +2240,15 @@
             <div class="timeline-item">
                 <div class="timeline-dot"></div>
                 <div class="timeline-content">
-                    <div class="timeline-date">April 2022 - Dec 2022</div>
-                    <h3 class="timeline-title">Intercultural Mentor</h3>
-                    <div class="timeline-company">Penn State Berks</div>
+                    <div class="timeline-date">Jan 2026 - March 2026</div>
+                    <h3 class="timeline-title">Global Property Consultant</h3>
+                    <div class="timeline-company">Adventum Student Living Pvt. Ltd. (Uniacco)</div>
                     <div class="timeline-desc">
                         <ul>
-                            <li>Assimilation of international student body by minimizing culture shock.</li>
-                            <li>Tracking and curating resources for diversification and utilization of international potential.</li>
-                            <li>Organise events to increase inclusivity to Penn State Community.</li>
-                            <li>Helped students belong in a predominantly white institution (PWI).</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-            <div class="timeline-item">
-                <div class="timeline-dot"></div>
-                <div class="timeline-content">
-                    <div class="timeline-date">May 2023 - June 2023</div>
-                    <h3 class="timeline-title">Full Stack Developer</h3>
-                    <div class="timeline-company">IIT Bombay, Mumbai, India</div>
-                    <div class="timeline-desc">
-                        <ul>
-                            <li>Developing and maintaining frontend web applications using Next.js and GitLab CI/CD.</li>
-                            <li>Developing and maintaining backend web applications using Django, Django Rest Framework and GitLab CI/CD.</li>
-                            <li>Resolved CORS (Cross-Origin Resource Sharing) errors.</li>
-                            <li>My first time working with a full development team and DevOps.</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-            <div class="timeline-item">
-                <div class="timeline-dot"></div>
-                <div class="timeline-content">
-                    <div class="timeline-date">June 2023 - July 2023</div>
-                    <h3 class="timeline-title">Frontend Developer</h3>
-                    <div class="timeline-company">Indian Oil Corporation Limited, Mumbai, India</div>
-                    <div class="timeline-desc">
-                        <ul>
-                            <li>Developing and maintaining frontend web applications using React.js and Vercel CI/CD.</li>
-                            <li>Creating a contact email using EmailJS, Figma, UI/UX, and React.js.</li>
-                            <li>Resolved CORS (Cross-Origin Resource Sharing) errors.</li>
-                            <li>Solo research display of Information Services Team of a Fortune 500 company.</li>
+                            <li>First point of contact for student inquiries, handling high volumes of calls and chats to qualify leads by budget, course city and accommodation preferences.</li>
+                            <li>Handed qualified leads to the sales team, and met daily and weekly targets for lead qualification, talk time and appointment setting.</li>
+                            <li>Maintained CRM records, categorizing leads by intent and follow-up priority.</li>
+                            <li>Identified student pain points and objections, and passed that feedback to the marketing team to refine targeting.</li>
                         </ul>
                     </div>
                 </div>
@@ -2195,9 +2261,9 @@
                     <div class="timeline-company">Penn State University Police</div>
                     <div class="timeline-desc">
                         <ul>
-                            <li>Guide and assist students, faculty, and staff with parking and traffic concerns.</li>
-                            <li>Maintain a safe and secure environment for students, faculty, and staff.</li>
-                            <li>Assist with traffic control and crowd control at special events.</li>
+                            <li>Guided and assisted students, faculty, and staff with parking and traffic concerns.</li>
+                            <li>Maintained a safe and secure environment for students, faculty, and staff.</li>
+                            <li>Assisted with traffic control and crowd control at special events.</li>
                             <li>Helped the UPPS with patrolling and security of one of the largest campuses in the US.</li>
                         </ul>
                     </div>
@@ -2206,16 +2272,15 @@
             <div class="timeline-item">
                 <div class="timeline-dot"></div>
                 <div class="timeline-content">
-                    <div class="timeline-date">Jan 2026 - March 2026</div>
-                    <h3 class="timeline-title">Global Property Consultant | Lead Qualification Team</h3>
-                    <div class="timeline-company">UniAcco Student Accommodation</div>
+                    <div class="timeline-date">June 2023 - July 2023</div>
+                    <h3 class="timeline-title">Frontend Developer</h3>
+                    <div class="timeline-company">Indian Oil Corporation Limited</div>
                     <div class="timeline-desc">
                         <ul>
-                            <li>Served as the first point of contact for student inquiries, managing high volumes of inbound and outbound calls/chats to qualify leads based on budget, course city, and accommodation preferences.</li>
-                            <li>Collaborated closely with the sales team to ensure a seamless handoff of qualified leads, resulting in a higher conversion rate and a more efficient sales pipeline.</li>
-                            <li>Maintained and updated Customer Relationship Management (CRM) systems with accurate lead data, categorizing leads by intent and follow-up priority.</li>
-                            <li>Identified student pain points and objections regarding student housing, providing feedback to the marketing team to refine targeting strategies.</li>
-                            <li>Achieved daily and weekly targets for lead qualification, talk time, and appointment setting, directly contributing to Uniacco’s occupancy rates.</li>
+                            <li>Developed React.js dashboards on Vercel CI/CD.</li>
+                            <li>Built an internal contact email workflow using EmailJS, Figma, and React.</li>
+                            <li>Resolved CORS (Cross-Origin Resource Sharing) errors.</li>
+                            <li>Solo research display of Information Services Team of a Fortune 500 company.</li>
                         </ul>
                     </div>
                 </div>
@@ -2223,15 +2288,47 @@
             <div class="timeline-item">
                 <div class="timeline-dot"></div>
                 <div class="timeline-content">
-                    <div class="timeline-date">March 2026 - Present</div>
-                    <h3 class="timeline-title">Back End Developer | Insuretech Platform Engineering | PHP/Laravel Developer</h3>
-                    <div class="timeline-company">FynTune Solution Private Limited</div>
+                    <div class="timeline-date">May 2023 - June 2023</div>
+                    <h3 class="timeline-title">Full Stack Developer</h3>
+                    <div class="timeline-company">IIT Bombay</div>
                     <div class="timeline-desc">
                         <ul>
-                            <li>My work focuses on designing and implementing reliable service-layer components that enable secure, scalable communication between APIs, databases, and distributed services operating in production environments.</li>
-                            <li>I collaborate with cross-functional engineering teams to build backend functionality that supports high-availability systems responsible for managing convoluted insurance workflows, transactional data, and service communication across microservice architectures. </li>
-                            <li>A significant part of my day-to-day work involves diagnosing systemic issues across application services, analyzing performance bottlenecks, and improving the efficiency and reliability of backend processes interacting with relational databases and message-driven systems.</li>
-                            <li>Working within the insurtech domain also requires navigating the broader architectural and operational constraints of financial software systems.</li>
+                            <li>Built Next.js frontends, integrated with GitLab CI/CD pipelines.</li>
+                            <li>Scaled Django and Django Rest Framework backend APIs, integrated with GitLab CI/CD pipelines.</li>
+                            <li>Resolved CORS (Cross-Origin Resource Sharing) errors.</li>
+                            <li>Worked with a full development team and DevOps for the first time.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-date">April 2022 - Dec 2022</div>
+                    <h3 class="timeline-title">Intercultural Mentor</h3>
+                    <div class="timeline-company">Penn State Berks</div>
+                    <div class="timeline-desc">
+                        <ul>
+                            <li>Helped international students settle in and get past culture shock.</li>
+                            <li>Found and curated resources for international students.</li>
+                            <li>Organized events to increase inclusivity in the Penn State community.</li>
+                            <li>Helped students belong in a predominantly white institution (PWI).</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <div class="timeline-date">Nov 2021 - Dec 2022</div>
+                    <h3 class="timeline-title">IT Support Specialist</h3>
+                    <div class="timeline-company">Penn State Berks</div>
+                    <div class="timeline-desc">
+                        <ul>
+                            <li>Identified technical failures by charting the issues faced by students and faculty.</li>
+                            <li>Worked out fixes for the failures found.</li>
+                            <li>Helped instructors establish secure routes to the Penn State network.</li>
+                            <li>Wiped hard drives, and reimaged and updated AIO systems.</li>
                         </ul>
                     </div>
                 </div>
@@ -2285,27 +2382,19 @@
         <div class="facts-grid">
             <div class="fact-card">
                 <span class="fact-icon">🎹</span>
-                <p class="fact-text">
-                    I've played the synthesizer for over 6 years (classical & waltz lover).
-                </p>
+                <p class="fact-text">I've played the synthesizer for over six years, mostly classical pieces and waltzes.</p>
             </div>
             <div class="fact-card">
                 <span class="fact-icon">📚</span>
-                <p class="fact-text">
-                    Sci-fi, anime, and light novels are my creative recharge.
-                </p>
+                <p class="fact-text">I recharge on sci-fi, anime and light novels.</p>
             </div>
             <div class="fact-card">
                 <span class="fact-icon">💡</span>
-                <p class="fact-text">
-                    My favorite part of coding? The "aha" moment when something finally works.
-                </p>
+                <p class="fact-text">My favourite part of coding is the "aha" moment when it finally works.</p>
             </div>
             <div class="fact-card">
                 <span class="fact-icon">🎮</span>
-                <p class="fact-text">
-                    I literally post tech memes on my entire Instagram. No regrets.
-                </p>
+                <p class="fact-text">My entire Instagram is tech memes. No regrets.</p>
             </div>
         </div>
     </section>
@@ -2342,9 +2431,17 @@
     <!-- Footer -->
     <footer>
         <p class="footer-text">
-            Made with <span class="heart">❤️</span> and lots of <span class="emoji-burst">☕</span> by Utkarsh Choudhary © 2025
+            Made with <span class="heart">❤️</span> and lots of <span class="emoji-burst">☕</span> by Utkarsh Choudhary © <span id="year">2026</span>
         </p>
     </footer>
+
+    <!-- Command palette: Ctrl+K -->
+    <dialog id="palette" aria-label="Search this site">
+        <input type="text" role="combobox" aria-expanded="true" aria-controls="palette-list" aria-autocomplete="list" aria-label="Search" placeholder="Jump to a project, page or link" autocomplete="off" spellcheck="false" enterkeyhint="go">
+        <ul id="palette-list" role="listbox" aria-label="Results"></ul>
+        <p class="palette-empty" role="status"></p>
+    </dialog>
+    <script src="site.js"></script>
 
     <!-- Terminal Window -->
     <div class="terminal-window" id="terminal">
