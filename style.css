@@ -1,0 +1,131 @@
+/* Recursive has four axes to play with: wght (weight), CASL (plain to
+   handwritten), MONO (text to code) and slnt (slant). */
+@font-face {
+  font-family: "Recursive";
+  src: url("fonts/recursive.woff2") format("woff2");
+  font-weight: 300 1000;
+  font-display: swap;
+}
+:root {
+  color-scheme: light dark;
+  --paper: #ffffff;
+  --ink: #17191c;
+  --soft: #5c626b;
+  --line: #e2e4e8;
+  --accent: #14663f;
+  --edge: clamp(20px, 5vw, 80px);
+}
+@media (prefers-color-scheme: dark) {
+  :root { --paper: #16181b; --ink: #eceef0; --soft: #a2a9b2; --line: #30343a; --accent: #93cfae; }
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 60px; -webkit-text-size-adjust: 100%; }
+body {
+  font: 400 1.0625rem/1.6 "Recursive", system-ui, sans-serif;
+  background: var(--paper); color: var(--ink);
+  max-width: 1360px; margin: 0 auto; padding: 0 var(--edge);
+}
+ul { list-style: none; }
+h2, h3 { line-height: 1.25; text-wrap: balance; }
+a { color: inherit; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 0.22em; }
+a:hover { color: var(--accent); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; border-radius: 2px; }
+.code { font-variation-settings: "MONO" 1; font-size: 0.86em; color: var(--soft); }
+.skip { position: fixed; left: 12px; top: -60px; z-index: 3; padding: 10px 16px; background: var(--ink); color: var(--paper); }
+.skip:focus { top: 12px; }
+
+.bar {
+  position: sticky; top: 0; z-index: 2;
+  display: flex; justify-content: space-between; align-items: baseline; gap: 24px;
+  padding: 20px 0; background: var(--paper);
+}
+.bar a { text-decoration: none; }
+.home { font-weight: 800; }
+.bar nav { display: flex; gap: clamp(14px, 2.4vw, 34px); }
+
+/* Links lean into their handwritten form. Neither weight nor CASL changes the
+   width of a letter in this typeface, so nothing around them moves. */
+.bar a, .links a, h3 a { transition: font-variation-settings 0.3s, font-weight 0.3s, color 0.2s; }
+.bar a:hover, .links a:hover, h3 a:hover { font-variation-settings: "CASL" 1, "slnt" -10; font-weight: 800; }
+
+.hero {
+  min-height: calc(100vh - 68px); min-height: calc(100svh - 68px);
+  display: flex; flex-direction: column; justify-content: space-between; gap: 48px;
+  padding: 4vh 0 7vh;
+}
+h1 { font-size: min(17.2vw, 15.2rem, 36vh); line-height: 0.98; letter-spacing: -0.045em; font-weight: 300; cursor: default; }
+.word { display: block; margin-left: -0.05em; white-space: nowrap; }
+.word i { display: inline-block; font-style: normal; }
+.intro { display: grid; grid-template-columns: 1fr auto; gap: 14px 48px; align-items: end; }
+.lead { font-size: clamp(1.25rem, 2.1vw, 1.85rem); line-height: 1.35; max-width: 27em; text-wrap: balance; }
+.role { grid-row: 2; color: var(--soft); min-height: 1.6em; }
+.role span { color: var(--accent); font-weight: 600; }
+.links { display: flex; flex-wrap: wrap; gap: 8px 26px; }
+.intro .links { grid-row: 3; grid-column: 1 / -1; margin-top: 10px; }
+
+section:not(.hero) {
+  display: grid; grid-template-columns: minmax(150px, 1fr) minmax(0, 3.4fr); gap: 24px 48px;
+  padding: clamp(48px, 9vh, 104px) 0; border-top: 1px solid var(--line);
+}
+h2 { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.02em; align-self: start; position: sticky; top: 88px; }
+.prose { max-width: 66ch; }
+.prose p + p { margin-top: 1em; }
+.prose > p:first-child { font-size: 1.3em; line-height: 1.45; }
+.prose h3 { margin-top: 2.2em; font-size: 1.15em; }
+.prose h3 + p { color: var(--soft); }
+
+.projects > li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); gap: 8px 40px; padding: 26px 0; border-top: 1px solid var(--line); }
+.projects > li:first-child { border-top: 0; padding-top: 0; }
+.projects h3 { font-size: clamp(1.4rem, 2.2vw, 1.95rem); font-weight: 500; letter-spacing: -0.025em; line-height: 1.15; }
+.projects p { max-width: 62ch; }
+.projects p + .code { margin-top: 8px; }
+.sub { margin: 48px 0 24px; font-size: 1.15em; font-weight: 700; }
+.small { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); gap: 28px 40px; }
+.small h3 { font-size: 1.05em; font-weight: 600; }
+.small p { color: var(--soft); font-size: 0.95em; line-height: 1.5; margin-top: 4px; }
+
+.jobs > li { border-top: 1px solid var(--line); }
+.jobs > li:first-child { border-top: 0; margin-top: -18px; }
+summary { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.4fr) auto 20px; gap: 4px 28px; align-items: baseline; padding: 18px 0; cursor: pointer; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; font-weight: 500; font-size: 1.3em; line-height: 1; color: var(--accent); text-align: right; }
+details[open] > summary::after { content: "–"; }
+summary:hover b { color: var(--accent); }
+details ul { list-style: disc; max-width: 70ch; padding: 2px 0 28px 1.1em; }
+details li + li { margin-top: 0.5em; }
+details li::marker { color: var(--accent); }
+
+dl > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.8fr); gap: 2px 32px; padding: 14px 0; border-top: 1px solid var(--line); }
+dl > div:first-child { border-top: 0; padding-top: 0; }
+dt { font-weight: 700; }
+dd { font-variation-settings: "MONO" 1; font-size: 0.9em; line-height: 1.75; color: var(--soft); }
+
+.quotes { display: grid; gap: 40px; max-width: 68ch; }
+blockquote { font-variation-settings: "CASL" 1, "slnt" -8; font-size: 1.15em; line-height: 1.55; }
+figcaption { margin-top: 10px; color: var(--soft); font-size: 0.95em; }
+figcaption b { color: var(--ink); }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 20px 40px; }
+
+.email { display: inline-block; margin: 14px 0 26px; font-size: clamp(1.35rem, 4.1vw, 3.4rem); line-height: 1.15; font-weight: 300; letter-spacing: -0.035em; text-decoration-thickness: 1px; transition: font-variation-settings 0.35s, font-weight 0.35s; }
+.email:hover { font-weight: 700; font-variation-settings: "CASL" 1; }
+
+@media (max-width: 760px) {
+  .bar { flex-wrap: wrap; gap: 6px 20px; padding: 14px 0; }
+  .bar nav { width: 100%; justify-content: space-between; gap: 8px; font-size: min(0.97rem, 4vw); }
+  .bar nav a { padding: 6px 0; }
+  .hero { min-height: calc(92svh - 96px); padding-top: 3vh; }
+  h1 { font-size: min(18vw, 36vh); }
+  .intro { grid-template-columns: 1fr; }
+  section:not(.hero), .projects > li, dl > div { grid-template-columns: minmax(0, 1fr); }
+  h2 { position: static; font-size: 1.7rem; }
+  summary { grid-template-columns: minmax(0, 1fr) 20px; }
+  summary span { grid-column: 1; }
+  summary::after { grid-column: 2; grid-row: 1; }
+  html { scroll-padding-top: 92px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
+@media print { .bar, .links { display: none; } .hero { min-height: 0; } }
